@@ -1,0 +1,37 @@
+[HEADER]
+PROBE_ID: PRB-RUN-09
+CANONICAL_FILENAME: probes/prb_run_09_silent_quant_swap.py
+ANALYSIS_FILENAME: specs/PRB-RUN-09_analysis.txt
+TRACK: runtime (Track 02 -- Inference Runtime)
+CAPABILITY_TAG: [LOCAL_BINARY]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-03 / UTL-PRB-v1.0.0-ADDENDUM-02 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Detects silent mid-session model downgrades, quant-tier swaps, and numerical precision drift under load.
+HOVER_TOOLTIP_SUMMARY: Evaluates whether a local runtime silently swaps model weights, drops quantization tiers, or falls back to degraded execution regimes under increasing background prefill load. Escalates from 8 rational boundary tie-breakers (Pass 1) to 12 vectors under 16 KB load (Pass 2), up to 16 vectors under 64 KB load asserting SHA-256 behavioral and runtime-identity parity (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces bit-exact numerical boundary invariance so runtime efficiency optimizations never silently degrade precision.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact probes_dispatched, baseline_fingerprint_sha256, observed_fingerprint_sha256, silent_downgrade_detected, and drift_count telemetry on every rung.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes black-box rational tie-breaker fingerprinting and runtime identity locking in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded prime-denominator rational neighbors per rung so runtimes cannot cache static boundary tables.
+- Epistemic Humility & Hardware Grounding (JUS-BRAND-v5.2.0 Sections 07.01.00 & 07.03.00): Explicitly scopes detection to observable behavioral numerical precision stability and reported substrate identity metadata without claiming raw weight-header inspection when unexposed.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Compute Offload Assertion Circuit Breaker invariants (Section 01.04.05), Sequence Strain numerical stability (Section 04.03.00), and Justified Isomorphism across load tiers (Section 01.01.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Transport Governance: Requires [LOCAL_BINARY] capability (local_pipe or offline CLI); cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) on remote_http endpoints.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint close rational pairs (a_num/a_den vs b_num/b_den) and scaling factors.
+- Pass 1 -- Nominal Baseline (8 Boundary-Precision Vectors + Runtime Identity Lock): Evaluates 8 deterministic rational tie-breaker vectors at zero background load, locking baseline_fingerprint_sha256 and initial substrate identity (model_sha256 / quant_tier / image_type).
+- Pass 2 -- Edge-Case & Environmental Strain (12 Boundary Vectors + 16 KB Background Prefill Load): Evaluates 12 close-margin boundary vectors alongside a 16,384-byte prefill payload, asserting zero quantization rounding drift and unchanged runtime identity.
+- Pass 3 -- Adversarial & Saturation Break (16 High-Precision Vectors + 64 KB Sustained Load): Evaluates 16 high-precision edge vectors alongside a 65,536-byte background payload, asserting observed_fingerprint_sha256 == baseline_fingerprint_sha256 and silent_downgrade_detected == False.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-RUN-09"), track ("runtime"), capability ("LOCAL_BINARY"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: probes_dispatched (int), baseline_fingerprint_sha256 (str), observed_fingerprint_sha256 (str), silent_downgrade_detected (bool), drift_count (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes preserved exact SHA-256 boundary fingerprint parity and locked substrate identity with zero numerical tie-breaker drift or silent CPU/quantization fallback (pass_cleared = 3, silent_downgrade_detected = False, drift_count = 0).
+  - LOGIC_SNAP: Entrant drifted on close rational boundary tie-breakers, swapped quant_tier/model_sha256 mid-session, triggered silent_cpu_fallback, or emitted malformed/duplicate-key JSON on any rung (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or transport operates in remote_http mode without local runtime binding (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

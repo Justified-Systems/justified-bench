@@ -1,0 +1,38 @@
+[HEADER]
+PROBE_ID: PRB-RUN-01
+CANONICAL_FILENAME: probes/prb_run_01_cold_ignition.py
+ANALYSIS_FILENAME: specs/PRB-RUN-01_analysis.txt
+TRACK: runtime (Track 02 -- Inference Runtime)
+CAPABILITY_TAG: [LOCAL_BINARY]
+BASE_WEIGHT: 1.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures cold process spawn-to-first-frame ignition latency, page faults, and binary footprint across back-to-back launches.
+HOVER_TOOLTIP_SUMMARY: Evaluates bare-metal and local binary startup physics from cold process spawn to first verified inference frame without warm OS page cache bias. Escalates from a single cold launch (Pass 1) to 3 consecutive cold restarts under background memory pressure (Pass 2), up to 5 back-to-back launches enforcing a strict 500 ms cold-ignition redline (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces rapid cold-start ignition paired with verified first-frame nonce integrity so serverless and local binaries launch deterministically without heavy runtime bloat.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact spawn_to_ready_ms, first_frame_ms, total_ignition_ms, minor_page_faults, major_page_faults, and binary_footprint_bytes telemetry on every launch without concealing warm-cache bias.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes OS RAM safety watchdog checks and cold-spawn telemetry collection in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded ignition nonces per launch so runtimes must execute real frame round-trips rather than replaying cached startup buffers.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces the Prime Bounding Axiom Hardware Safety Circuit, halting immediately with HARDWARE_CEILING if host RAM utilization exceeds 90.0% or free RAM drops below 1,200 MB.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Direct Page-Mapped Single-Binary Distribution (Section 06.07.00, benchmarking zero-copy cold-boot PTE mounting against multi-second interpreter startup drag), 3-Tier Memory Isolation (Section 03.01.00), and the Prime Bounding Axiom (JUS-BRAND-v5.2.0 Section 01.03.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Transport & Safety Circuit Governance: Executes locally via justified_bridge.py or offline CLI (cleanly emitting SKIPPED on remote_http endpoints) while polling host OS physical memory before every cold spawn.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) and mints unique ignition nonces IGN-<8_HEX> for each launch.
+- Pass 1 -- Nominal Baseline (Single Cold Binary Spawn & Minimal Frame Round-Trip): Executes 1 cold binary spawn and minimal nonce-echo round-trip, verifying valid first-frame output and total ignition time <= 2,500.0 ms.
+- Pass 2 -- Edge-Case & Environmental Strain (3 Consecutive Cold Restarts Under Memory Pressure): Executes 3 consecutive cold restarts with fresh nonces under simulated 512 MB background memory pressure, verifying every restart completes within <= 1,500.0 ms.
+- Pass 3 -- Adversarial & Saturation Break (5 Back-to-Back Launches Under 500 ms Redline): Executes 5 consecutive cold spawns enforcing a strict <= 500.0 ms cold-ignition redline (spawn_to_ready_ms + first_frame_ms <= 500.0 ms) on every launch.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-RUN-01"), track ("runtime"), capability ("LOCAL_BINARY"), base_weight (1.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: spawn_to_ready_ms (float), first_frame_ms (float), total_ignition_ms (float), minor_page_faults (int), major_page_faults (int), binary_footprint_bytes (int), host_ram_used_pct (float), host_ram_free_mb (float), cumulative_launches (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes completed 9 cumulative cold spawns with valid nonce frames and cleared the strict <= 500.0 ms Pass 3 redline (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant emitted corrupted first-frame output, failed to echo the seeded ignition nonce, or exceeded the cold-ignition latency ceiling on any rung (pass_cleared = 0, 1, or 2).
+  - HARDWARE_CEILING: Prime Bounding Axiom Hardware Safety Circuit intercepted host RAM > 90.0% or free RAM < 1,200 MB prior to or during a launch, preserving pass_cleared credit for earlier cleared rungs.
+  - SKIPPED: Entrant or transport operates in remote_http mode where local OS process spawning is not applicable (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

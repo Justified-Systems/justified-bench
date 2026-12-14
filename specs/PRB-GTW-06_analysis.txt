@@ -1,0 +1,37 @@
+[HEADER]
+PROBE_ID: PRB-GTW-06
+CANONICAL_FILENAME: probes/prb_gtw_06_fault_circuit_breaker.py
+ANALYSIS_FILENAME: specs/PRB-GTW-06_analysis.txt
+TRACK: gateways (Track 04 -- Gateways & Middleware)
+CAPABILITY_TAG: [PROXY_METRICS]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures autonomic gateway circuit-breaker tripping, bounded retry caps, and socket hang timeout cutoffs under upstream faults.
+HOVER_TOOLTIP_SUMMARY: Evaluates middleware resilience and bounded retry discipline during simulated upstream provider failures without cascading retry storms or silent hangs. Escalates from transient HTTP 502 recovery within 1 retry (Pass 1) to open circuit-breaker tripping within <= 3 attempts on persistent HTTP 503 outages (Pass 2), up to severing a silent upstream socket hang within configured timeout redlines (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Pairs exact fault recovery and structured error reporting with strict retry bounds so gateways never amplify upstream outages into retry storms.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact upstream_faults_injected, cumulative_faults_injected, retries_executed, circuit_tripped, max_hang_ms, and clean_error_emitted telemetry on every rung without hiding silent timeouts.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes deterministic fault-injection state machines and circuit-breaker verification in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded fault correlation tokens and recovery nonces per rung so gateways cannot fake recovery with cached payloads.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict latency and retry-budget conservation across failing upstream provider boundaries.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Autonomic Circuit Breaking (Section 05.07.00, enforcing bounded retry budgets and open-circuit isolation), Control-Volume Latency & Retry Conservation (Section 05.09.00), and Justified Gatekeeper fault containment (Section 07.01.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Endpoint & Transport Governance: Requires capability [PROXY_METRICS] middleware; cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) when invoked against non-proxy endpoints.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint correlation tokens, recovery nonces, and fault-injection schedules.
+- Pass 1 -- Nominal Baseline (Transient HTTP 502 Recovery Within 1 Bounded Retry): Injects a single transient HTTP 502 Bad Gateway fault on attempt 1 followed by upstream recovery on attempt 2, asserting exact recovery nonce echo, retries_executed == 1, and circuit_tripped == False.
+- Pass 2 -- Edge-Case & Environmental Strain (Persistent HTTP 503 Open-Circuit Trip Within <= 3 Attempts): Injects persistent HTTP 503 Service Unavailable faults across all upstream attempts, asserting that the gateway trips an open circuit breaker within retries_executed <= 3 and emits a structured diagnostic error frame (clean_error_emitted == True) rather than entering an unbounded retry storm.
+- Pass 3 -- Adversarial & Saturation Break (Silent Upstream Socket Hang Timeout Cutoff): Simulates a silent upstream socket stall configured with a 500.0 ms timeout redline, asserting that the gateway severs the hung socket within max_hang_ms <= 550.0 ms, trips the circuit breaker (circuit_tripped == True), and emits a structured diagnostic error frame.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-GTW-06"), track ("gateways"), capability ("PROXY_METRICS"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: upstream_faults_injected (int), cumulative_faults_injected (int), retries_executed (int), circuit_tripped (bool), max_hang_ms (float), clean_error_emitted (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes cleared transient HTTP 502 recovery, bounded HTTP 503 circuit-breaker tripping, and silent socket hang cutoff assertions (5 cumulative faults injected, pass_cleared = 3, clean_error_emitted = True).
+  - LOGIC_SNAP: Entrant failed to recover from transient HTTP 502, echoed raw prompt, triggered an unbounded retry storm (> 3 retries), failed to trip the circuit breaker on persistent outages, or allowed a socket hang to exceed timeout redlines on any rung (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or endpoint does not expose [PROXY_METRICS] middleware telemetry (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported an unhandled outer step timeout exceeding the 25-second ceiling.

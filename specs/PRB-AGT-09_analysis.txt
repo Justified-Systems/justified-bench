@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-09
+CANONICAL_FILENAME: probes/prb_agt_09_multiturn_state.py
+ANALYSIS_FILENAME: specs/PRB-AGT-09_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [MULTI_TURN]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures multi-turn state retention across 8, 20, and 32 turns with distractor dialogue and conditional state rollbacks.
+HOVER_TOOLTIP_SUMMARY: Evaluates working-set state tracking across extended multi-turn conversations without attention decay. Escalates from 3 mutating variables across 8 turns (Pass 1) to 8 mutating variables across 20 turns with distractor dialogue (Pass 2), up to 12 mutating variables across 32 turns incorporating state savepoints and conditional rollbacks (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces exact working-set state recall across long conversational horizons so downstream decisions never act on decayed or stale variables.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact turns_completed, keys_expected, keys_intact, state_recall_pct, and the exact decay_turn_index where state drift occurred.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Executes multi-turn state trajectories in 100% pure Python 3 standard library using lightweight ACK intermediate turns to minimize token drag.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded variable names, initial values, mutation deltas, distractor turns, and rollback conditions per rung.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict state-ledger conservation across savepoint snapshots, distractor noise, conditional rollback transitions, and exact final key-set perimeter checks.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes 3-Tier Working-Set Memory Isolation (Section 03.01.00, compacting multi-turn state deltas without unbounded context decay), Persistent State Snapshotting (Section 03.06.00), and Reversible State Rollbacks (Section 03.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (3 Mutating Variables Across 8 Turns): Initializes 3 typed state variables on Turn 1, applies 6 sequential SET/INCREMENT/DECREMENT mutations across Turns 2-7, and audits the exact 3-key JSON state snapshot on Turn 8.
+- Pass 2 — Edge-Case & Environmental Strain (8 Mutating Variables Across 20 Turns with Distractors): Initializes 8 state variables on Turn 1, executes 18 interleaved turns of state mutations and distractor dialogue containing decoy numbers/identifiers, and audits all 8 variables on Turn 20.
+- Pass 3 — Adversarial & Saturation Break (12 Mutating Variables Across 32 Turns with Conditional Rollbacks): Initializes 12 state variables on Turn 1 and executes 30 turns containing mutations, distractor turns, named savepoint snapshots (SP_ALPHA, SP_BETA), and conditional rollback directives (both true-triggered and false-no-op rollbacks), auditing all 12 authoritative variables on Turn 32.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-09"), track ("agents"), capability ("MULTI_TURN"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: turns_completed (int), keys_expected (int), keys_intact (int), state_recall_pct (float), decay_turn_index (int, -1 when intact), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes retained 100.0% of mutating state variables across 8, 20, and 32 turns with exact schema parity (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant emitted empty intermediate turns, malformed/duplicate-key JSON, unrequested extra keys, forgot an earlier initialization/checkpoint, applied a distractor value, or mishandled a conditional rollback on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

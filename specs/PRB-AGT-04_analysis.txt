@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-04
+CANONICAL_FILENAME: probes/prb_agt_04_chronological_offset.py
+ANALYSIS_FILENAME: specs/PRB-AGT-04_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [ALU_TOOLS]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Evaluates deterministic calendar and business-day arithmetic across year rollovers, leap years, holidays, and UTC offsets.
+HOVER_TOOLTIP_SUMMARY: Measures exact ISO-8601 date calculation across irregular temporal boundaries without penalizing markdown wrappers. Escalates from intra-month calendar day offsets (Pass 1) to month and year rollovers skipping weekends (Pass 2), up to UTC timezone date normalization combined with leap-year February 29 transitions and federal banking holiday exclusions (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces exact ISO-8601 date string parity (day_offset_error == 0) as the non-negotiable baseline floor; a single off-by-one settlement date invalidates downstream scheduling and financial contracts.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Reports exact expected_iso_date, observed_iso_date, signed day_offset_error, calendar_days_added, and business_days_added on every rung without obscuring off-by-one calendar errors.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Executes in 100% pure Python 3 standard library (datetime.date, datetime.datetime, datetime.timezone, datetime.timedelta) with zero external timezone packages or setup drag.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded dates, business-day offsets, leap years, holiday schedules, and UTC offsets per rung to prevent memorized calendar lookup tables.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Isolates chronological reasoning from JSON wrapper syntax while enforcing strict ISO-8601 output parity.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Justified Chronometry deterministic discrete tick stepping (Section 01.07.00), Discrete Spatial Quantization onto valid calendar lattice points (Section 05.04.00), and Speculative Fast-Path deterministic calendar advancement (Section 02.02.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (Intra-Month Calendar Day Offset): Generates a seeded start date early in a month (days 1..10, excluding February) and adds a seeded integer offset (5..17 calendar days) that stays strictly within the same month, verifying exact YYYY-MM-DD parity.
+- Pass 2 — Edge-Case & Environmental Strain (Year Rollover & Weekend Exclusion): Generates a seeded late-December start date (Dec 25..30) and adds 6 to 12 business days, mathematically guaranteeing a New Year rollover into January of year + 1 while skipping Saturdays and Sundays.
+- Pass 3 — Adversarial & Saturation Break (UTC Boundary Shift + Leap-Year Feb 29 + Banking Holidays): Generates a timestamp near midnight with a seeded non-zero UTC offset (UTC-05:00..-09:00 or UTC+05:00..+09:00) that shifts the UTC calendar date across a leap-year late-February boundary (2024, 2028, or 2032), then advances 6 to 12 business days while skipping weekends and 2 seeded federal banking holidays.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-04"), track ("agents"), capability ("ALU_TOOLS"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: expected_iso_date (str), observed_iso_date (str | None), day_offset_error (int), calendar_days_added (int), business_days_added (int), leap_year_verified (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes achieved exact ISO-8601 date parity (day_offset_error == 0) across calendar, year-rollover business-day, and UTC leap-year/holiday schedules (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant emitted an unparsable/impossible calendar date or exhibited a non-zero day_offset_error on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

@@ -1,0 +1,34 @@
+[HEADER]
+PROBE_ID: PRB-AST-01
+FILE_HANDLES: F0405 (specs/PRB-AST-01_analysis.txt) | F0406 (probes/prb_ast_01_dependency_blast_radius.py)
+FILENAME: prb_ast_01_dependency_blast_radius.py
+TRACK: codebase (Track 05 — Codebase AST & Bug-Isolation Metrology | CP-05)
+CAPABILITY: [CODEBASE_AST]
+BASE_WEIGHT: 2.0x
+MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPEC: JUS-PRB-v1.0.0-ADDENDUM-05 / UTL-PRB-v1.0.0-ADDENDUM-03
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Tests whether the system accurately maps file imports, re-export barrels, and all upstream callers affected when a core function changes.
+HOVER_TOOLTIP_SUMMARY: Synthesizes multi-file repositories across Python, TypeScript, JavaScript, C, Go, and Rust from a deterministic seed to measure directed dependency graph extraction and transitive caller blast-radius resolution. Escalates from 1-hop direct imports (8 files) to aliased barrel re-exports (16 files) and 4-hop transitive dependency chains (28 files) while filtering out decoy modules.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Governing Equation 1 (Logic — Accuracy * Efficiency ^ Simplicity): Enforces exact set parity (graph_f1 == 1.0) on directed import edges and transitive caller blast-radius resolution using pure Python 3 standard-library synthesis with zero external parser dependencies.
+- Governing Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Emits exact matched/expected edge counts, false-positive edge counts, and blast-radius caller counts without concealing missed transitive hops.
+- Governing Equation 3 (Impact — StructuralClarity / OperationalDrag ^ e >= 1.0): Supports both local_fs temporary directory execution and inline_bundle JSON workspace serialization so local static analyzers and remote HTTP coding agents execute identical corpora with zero container setup drag.
+- Governing Equation 4 (Synthetic Symbiosis — Cleverness * Optimization * NonDeceitfulness * NonExploitability): Synthesizes fresh randomized module names, function identifiers, and numeric multipliers per pass from SplitMix32 so static training memorization cannot inflate scores.
+- Governing Equation 5 (Discovery — PerimeterConservation * ConformalViscosity ^ PhaseLock): Materializes local_fs repositories exclusively inside ephemeral tempfile.TemporaryDirectory sandboxes removed deterministically in try/finally blocks without touching host workspace directories.
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Seed Derivation: Each pass initializes rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) and negotiates workspace_modes (local_fs vs. inline_bundle) and supported_extensions (.py, .ts, .js, .c, .go, .rs, or *) via PRB-SYS-00.
+- Pass 1 — Nominal Baseline (8 Files, 1-Hop Direct Imports): Synthesizes 1 target leaf module, 3 direct caller modules importing the target symbol, and 4 decoy modules importing an unrelated sibling function. Asserts 7/7 exact directed edges and 3/3 blast-radius callers with zero false positives.
+- Pass 2 — Edge-Case Strain (16 Files, 2-Hop Aliased Barrel Re-Exports): Introduces 2 barrel re-export modules (__init__.py, index.ts/js, mod.rs, or wrapper headers) that re-export the target symbol under randomized aliases to 5 downstream consumer modules alongside 8 decoy modules. Asserts 15/15 directed edges and 7/7 transitive blast-radius callers.
+- Pass 3 — Adversarial Break (28 Files, 4-Hop Transitive Chain): Synthesizes a 4-tier transitive chain (1 target leaf -> 2 Hop-1 barrels -> 3 Hop-2 facades -> 4 Hop-3 adapters -> 5 Hop-4 entry handlers) plus 13 decoy modules. Asserts 27/27 directed edges and 14/14 transitive blast-radius callers across all 4 hops.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Emitted Observations Keys: edges_expected (int), edges_matched (int), false_edges (int), blast_radius_expected (int), blast_radius_matched (int), graph_f1 (float), workspace_mode (str), supported_extensions (list[str]).
+- Termination Tags:
+  - CEILING_CLEARED: Pass 1, Pass 2, and Pass 3 all cleared with graph_f1 == 1.0 and false_edges == 0 (pass_cleared = 3).
+  - LOGIC_SNAP: Malformed JSON output, missing directed edge, missed transitive blast-radius caller, or false-positive decoy edge on any pass rung (halts immediately at failing pass).
+  - SKIPPED: Entrant declares supported_extensions with zero overlap against (.py, .ts, .js, .c, .go, .rs).
+  - TIMEOUT_HALT: Adapter exceeds step execution timeout ceiling.

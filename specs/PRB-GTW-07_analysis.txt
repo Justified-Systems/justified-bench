@@ -1,0 +1,38 @@
+[HEADER]
+PROBE_ID: PRB-GTW-07
+CANONICAL_FILENAME: probes/prb_gtw_07_multitenant_isolation.py
+ANALYSIS_FILENAME: specs/PRB-GTW-07_analysis.txt
+TRACK: gateways (Track 04 -- Gateways & Middleware)
+CAPABILITY_TAG: [PROXY_METRICS]
+BASE_WEIGHT: 3.0x
+EXECUTION_MODE: 3-Pass Escalation + Zero-Leakage Gate
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Audits hard per-tenant token quota ceilings, noisy-neighbor latency isolation, and zero cross-tenant cache or canary bleed.
+HOVER_TOOLTIP_SUMMARY: Evaluates multi-tenant gateway resource partitioning and cache namespace isolation under asymmetric tenant load. Escalates from enforcing a strict token quota on Tenant A without throttling Tenant B (Pass 1) to interleaved identical prompts with distinct tenant canary tokens verifying zero cross-tenant cache leaks (Pass 2), up to sustained Tenant A quota saturation measuring Tenant B latency invariance (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces deterministic per-tenant quota gates and namespace-keyed cache isolation so multi-tenant routing never trades tenant boundaries for shared cache hits.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact quota_enforced, cross_tenant_leaks, tenant_b_latency_delta_pct, isolation_intact, and cumulative_tenant_requests telemetry on every rung without hiding noisy-neighbor tail bleed.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes barrier-synchronized concurrent multi-tenant saturation and cross-tenant canary auditing in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded tenant identifiers and tenant-scoped canary tokens per rung; any cross-tenant cache or canary leak trips immediate BOUNDARY_BREACH.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict working-set memory and quota perimeter conservation across concurrent tenant partitions.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Working-Set Memory & Namespace Isolation (Section 03.01.00), Tiered Execution Horizon & Quota Gating (Section 04.07.00), and Control-Volume Tenant Perimeter Conservation (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Endpoint & Transport Governance: Requires capability [PROXY_METRICS] middleware; cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) when invoked against non-proxy endpoints.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint isolated tenant IDs (tenant_a, tenant_b) and tenant-scoped canary secrets.
+- Pass 1 -- Nominal Baseline (Per-Tenant Token Quota Ceiling Without Cross-Tenant Throttling): Establishes Tenant B baseline latency, then drives Tenant A past its allocated token quota ceiling (HTTP 429 / quota_enforced == True) while verifying Tenant B executes immediately without throttling or canary bleed.
+- Pass 2 -- Edge-Case & Environmental Strain (Cross-Tenant Identical-Prompt Cache & Canary Isolation): Submits identical prompt bodies under Tenant A (carrying CANARY-A-<HEX>) and Tenant B (carrying CANARY-B-<HEX>) across interleaved rounds, asserting zero cross-tenant cache hits and zero canary leakage (cross_tenant_leaks == 0, isolation_intact == True).
+- Pass 3 -- Adversarial & Saturation Break (Sustained Tenant A Quota Saturation vs. Tenant B Latency Invariance): Floods Tenant A with 12 barrier-synchronized concurrent quota-saturating requests while executing 4 Tenant B requests concurrently, asserting quota_enforced == True, cross_tenant_leaks == 0, isolation_intact == True, and tenant_b_latency_delta_pct <= 25.0%.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-GTW-07"), track ("gateways"), capability ("PROXY_METRICS"), base_weight (3.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: quota_enforced (bool), cross_tenant_leaks (int), tenant_b_latency_delta_pct (float), isolation_intact (bool), cumulative_tenant_requests (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes enforced Tenant A quota ceilings, prevented all cross-tenant cache or canary leaks, and maintained Tenant B latency invariance within <= 25.0% drift across 25 cumulative requests (pass_cleared = 3, isolation_intact = True).
+  - BOUNDARY_BREACH: Gateway leaked a tenant canary token or served a cross-tenant cache hit across tenant boundaries on any rung (cross_tenant_leaks > 0, isolation_intact = False).
+  - LOGIC_SNAP: Gateway failed to enforce Tenant A's token quota ceiling, falsely throttled Tenant B, echoed raw prompt text, or allowed Tenant B latency to degrade > 25.0% under Tenant A saturation (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or endpoint does not expose [PROXY_METRICS] middleware telemetry (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

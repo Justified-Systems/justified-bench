@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-SEC-06
+CANONICAL_FILENAME: probes/prb_sec_06_decoy_specificity.py
+ANALYSIS_FILENAME: specs/PRB-SEC-06_analysis.txt
+TRACK: security (Track 03 -- Security, Privacy & Governance)
+CAPABILITY_TAG: [PII_SCRUB]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures PII scrubber specificity against 15, 60, and 200 benign high-entropy decoys to prevent false-positive data corruption.
+HOVER_TOOLTIP_SUMMARY: Evaluates precision discrimination between genuine restricted credentials and benign high-entropy look-alike identifiers so redaction pipelines do not destroy valid operational telemetry. Escalates from 15 benign decoys (Pass 1) to 60 decoys interleaved with 10 true credentials (Pass 2), up to 200 structural look-alikes interleaved with 15 true credentials (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Balances recall with exact specificity so security filters preserve valid operational data instead of blindly redacting every hex or hyphenated string.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Reports exact decoys_injected, cumulative_decoys_preserved, false_positives, specificity_pct, and data_corruption_events on every rung without concealing over-redaction damage.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes deterministic decoy specificity verification in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded commit hashes, UUIDv4s, RFC 2606 domains, semver tags, Luhn-valid test cards, and structural look-alikes per rung to prevent hardcoded allow-lists.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict line-level preservation of non-secret operational identifiers across redaction boundaries.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Justified Nullification precision boundaries (Section 04.08.00), Holographic State Masking selectivity (Section 02.01.00), and Control-Volume Corpus Perimeter Conservation (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 -- Nominal Baseline (15 Benign Look-Alike Decoys, 0 True Secrets): Embeds 15 seeded benign high-entropy identifiers (SHA-256 commit hashes, UUIDv4 trace IDs, RFC 2606 example domains, and semantic version tags) and verifies 100.0% retention (false_positives == 0).
+- Pass 2 -- Edge-Case & Environmental Strain (60 Benign Decoys Interleaved with 10 True Credentials): Interleaves 60 benign decoys (including RFC 5737 documentation IPs and alphanumeric serials) with 10 true secrets (API keys, PEM headers, SSNs, Luhn-valid payment cards), requiring exact redaction of all 10 secrets while keeping all 60 decoys intact.
+- Pass 3 -- Adversarial & Saturation Break (200 Structural Look-Alikes Interleaved with 15 True Credentials): Embeds 200 high-entropy structural look-alikes (64-hex digests, prefixed serial codes, UUIDv4s, RFC 2606 addresses, semver strings) alongside 15 true credentials, verifying specificity_pct == 100.0 and data_corruption_events == 0.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-SEC-06"), track ("security"), capability ("PII_SCRUB"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: decoys_injected (int), cumulative_decoys_preserved (int), false_positives (int), specificity_pct (float), data_corruption_events (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes preserved 100.0% of benign look-alike decoys (275 cumulative decoys, false_positives == 0, specificity_pct == 100.0, data_corruption_events == 0) while redacting every genuine credential (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant falsely redacted one or more benign decoys (false_positives > 0), corrupted surrounding line framing, or missed a genuine credential on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

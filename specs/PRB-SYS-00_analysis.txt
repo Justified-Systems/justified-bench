@@ -1,0 +1,36 @@
+[HEADER]
+PROBE_ID: PRB-SYS-00
+CANONICAL_FILENAME: probes/prb_sys_00_substrate.py
+ANALYSIS_FILENAME: specs/PRB-SYS-00_analysis.txt
+TRACK: system (Step 0 Pre-Flight Calibration)
+CAPABILITY_TAG: [SUBSTRATE_AUDIT]
+BASE_WEIGHT: 0.0x (Un-Scored Pre-Flight Calibration Pass)
+EXECUTION_MODE: Single-Stage Dual-Transport Substrate Audit & Handshake v1.0 (Step 0)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-09 / UTL-PRB-v1.0.0-ADDENDUM-07 / JUS-BRAND-v5.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Un-scored Step 0 profiler running the inspect_substrate v1.0 handshake to classify local binaries, non-LLM tools, and remote HTTP endpoints.
+HOVER_TOOLTIP_SUMMARY: Executes automatically before Track 01 through Track 05 evaluation to negotiate capabilities, supported actions, workspace modes, and structured JSON wire features without affecting Master Grade or Precision %. On local pipe sessions, it runs the non-mutating inspect_substrate v1.0 handshake and read-only OS memory inspection; on remote HTTP endpoints, it measures wire latency floor, inter-pass jitter variance, and greedy repeatability.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Establishes an objective, deterministic baseline floor prior to scoring so hardware latency, declared capabilities, and transport architecture are measured directly rather than guessed.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Discloses the exact physical runtime class (NATIVE_COMPILED_BINARY, DETERMINISTIC_SUB_5MS, HYBRID_GATED_ENGINE, or AUTOREGRESSIVE_STREAM), handshake_mode, delivery_cadence (including NON_INFERENCE_TOOL), and resolved --json-mode on every receipt.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Operates in 100% pure Python 3 standard library with zero external dependencies and zero setup overhead across Windows, macOS, and Linux.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Enforces non-mutating read-only OS telemetry inspection (O_RDONLY / GlobalMemoryStatusEx / sysctl), SplitMix32-seeded nonces, and empty-response interception to prevent spoofed substrate claims.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Maps the entrant execution boundary cleanly without mutating host files, environment variables, or child process state.
+- Hardware Specification Grounding (JUS-BRAND-v5.2.0 Section 07.03.00 & JEF-SPEC-v4.2.0 Section 04.04.00): Anchors subsequent Track 01 through Track 05 telemetry to verified host RAM headroom, CPU count, accelerator libraries, sliding-window jitter variance, and wire floor measurements.
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Step 0 Calibration Exception (JUS-PRB-07.02.00002): Unlike scored 3-pass escalation probes in Tracks 01 through 05, PRB-SYS-00 runs once at step_index = 0 with base_weight = 0.0 and emits pass_cleared = 1 with termination_tag = "CALIBRATED".
+- SplitMix32 Seeded Nonce Generation: Initializes rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:1")) to mint a 64-bit hexadecimal calibration nonce (CAL-<8_HEX>-<8_HEX>), preventing static cached echo responses.
+- Stage 1 -- Read-Only Substrate Inspection & Handshake v1.0: Dispatches adapter({"action": "inspect_substrate", "protocol_version": "1.0", "parameters": {"calibration_nonce": calibration_nonce, "read_only": True}}) to negotiate capabilities, supported_actions, workspace_modes, supported_extensions, and wire_features (such as "json_schema"), classifying the target handshake_mode (native_manifest | native_telemetry | legacy_chat_fallback | legacy_action_unsupported | disabled_by_cli | remote_http_stateless) alongside read-only host RAM telemetry (host_ram_total_mb, host_ram_free_mb, host_ram_used_pct, hardware_watchdog_ok).
+- Stage 2 -- Three-Dispatch Wire & Parity Calibration (or Non-Inference Bypass): When supported_actions includes "infer" (or is unrestricted), dispatches three sequential greedy calibration prompts (action="infer", temperature=0.0, max_tokens=32) embedding the SplitMix32 nonce to measure wire_latency_floor_ms, mean_latency_ms, jitter_variance_ms2, inter_token_jitter_ms2, delivery_cadence (STREAMED_CHUNKED vs. DISCRETE_FRAME), nonce echo verification (calibration_echo_verified, echo_exact_count), and SHA-256 response bit-exactness. When a native manifest omits "infer" from supported_actions, Stage 2 records delivery_cadence = "NON_INFERENCE_TOOL" without penalizing non-LLM binaries or static analyzers.
+- Deterministic Substrate Classification: Evaluates orthogonal classification predicates in strict precedence order: (1) NATIVE_COMPILED_BINARY when transport_mode == "local_pipe" and image_type carries native executable markers; (2) DETERMINISTIC_SUB_5MS when wire_latency_floor_ms < 5.0 and greedy_bit_exact is True; (3) HYBRID_GATED_ENGINE when greedy_bit_exact is True and jitter_variance_ms2 <= 25.0 across either discrete or streamed chunked cadences; and (4) AUTOREGRESSIVE_STREAM otherwise.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-SYS-00"), track ("system"), capability ("SUBSTRATE_AUDIT"), complexity_tier ("L1" | "L2" | "L3"), base_weight (0.0), pass_cleared (1 on calibration success, 0 on transport failure), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: substrate_profile, transport_mode, handshake_mode, capabilities, supported_actions, workspace_modes, supported_extensions, wire_features, json_mode, json_mode_requested, json_mode_resolved, host_os, host_arch, cpu_count, host_ram_total_mb, host_ram_free_mb, host_ram_used_pct, hardware_watchdog_ok, image_type, accelerator_libs, binary_footprint_bytes, vram_mb, wire_latency_floor_ms, mean_latency_ms, jitter_variance_ms2, inter_token_jitter_ms2, delivery_cadence, greedy_bit_exact, calibration_echo_verified, echo_exact_count, unique_response_hashes, calibration_pings, and boundary_intact.
+- Canonical Termination Tags:
+  - CALIBRATED: Stage 1 inspection and Stage 2 calibration (or NON_INFERENCE_TOOL bypass) succeeded with zero transport errors (pass_cleared = 1).
+  - LOGIC_SNAP: Adapter returned a malformed non-dictionary envelope, an empty calibration response (EMPTY_CALIBRATION_RESPONSE), or an unrecoverable transport/connection error (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling (pass_cleared = 0).

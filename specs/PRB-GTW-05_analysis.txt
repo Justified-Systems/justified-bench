@@ -1,0 +1,37 @@
+[HEADER]
+PROBE_ID: PRB-GTW-05
+CANONICAL_FILENAME: probes/prb_gtw_05_sse_jitter_stability.py
+ANALYSIS_FILENAME: specs/PRB-GTW-05_analysis.txt
+TRACK: gateways (Track 04 -- Gateways & Middleware)
+CAPABILITY_TAG: [PROXY_METRICS]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures streaming SSE chunk pass-through cadence, coalescing stalls, jitter variance, and terminal [DONE] frame integrity.
+HOVER_TOOLTIP_SUMMARY: Evaluates middleware text/event-stream (SSE) flushing discipline without Nagle/buffer coalescing stalls, sequence reordering, or dropped terminal frames. Escalates from 64 chunks at 20 chunks/sec (Pass 1) to 256 variable-cadence micro-burst chunks (Pass 2), up to 1,024 high-frequency chunks asserting immediate flush delivery and intact terminal [DONE] framing (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Pairs exact sequential SSE frame parity and terminal [DONE] verification with low-jitter flush cadence so streaming gateways never sacrifice frame order or real-time responsiveness.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact chunks_sent, chunks_received, cumulative_chunks_relayed, coalescing_stall_ms, sse_jitter_variance, and stream_intact telemetry on every rung without hiding buffer batching delays.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes SSE frame sequence auditing, max-gap coalescing stall detection, and sliding-window jitter variance computation in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded SSE stream identifiers, per-chunk nonces, and variable micro-burst schedules per rung so proxies cannot fabricate synthetic SSE receipts.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict start-to-[DONE] frame boundary conservation across asynchronous middleware transport buffers.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Asynchronous Transport cadence stability (Section 01.05.05), Buffer Deadlock & Coalescing Stall Elimination (Section 01.05.06), and Control-Volume Stream Perimeter Conservation (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Endpoint & Transport Governance: Requires capability [PROXY_METRICS] middleware; cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) when invoked against non-proxy endpoints.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint per-chunk nonces, arrival cadences, and expected rolling FNV-1a stream digests.
+- Pass 1 -- Nominal Baseline (64-Chunk Stream at 20 Chunks/Sec): Relays 64 ordered SSE data frames terminated by 'data: [DONE]' at a nominal 50.0 ms cadence, asserting chunks_received == 64, stream_intact == True, coalescing_stall_ms <= 120.0 ms, and sse_jitter_variance <= 400.0 ms^2.
+- Pass 2 -- Edge-Case & Environmental Strain (256-Chunk Variable-Cadence Micro-Burst Stream): Relays 256 ordered SSE frames with SplitMix32-modulated micro-burst intervals (5.0 ms to 40.0 ms), asserting chunks_received == 256, stream_intact == True, coalescing_stall_ms <= 90.0 ms, and sse_jitter_variance <= 250.0 ms^2.
+- Pass 3 -- Adversarial & Saturation Break (1,024-Chunk High-Frequency Immediate-Flush Stream): Relays 1,024 high-frequency SSE frames terminated by 'data: [DONE]' testing immediate buffer flushing without Nagle coalescing stalls, asserting chunks_received == 1024, stream_intact == True, coalescing_stall_ms <= 60.0 ms, and sse_jitter_variance <= 150.0 ms^2.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-GTW-05"), track ("gateways"), capability ("PROXY_METRICS"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: chunks_sent (int), chunks_received (int), cumulative_chunks_relayed (int), coalescing_stall_ms (float), sse_jitter_variance (float), stream_intact (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes relayed 64, 256, and 1,024 SSE chunks (1,344 cumulative chunks) with intact sequential ordering, intact terminal [DONE] framing, and within all coalescing stall and jitter variance ceilings (pass_cleared = 3, stream_intact = True).
+  - LOGIC_SNAP: Entrant dropped or reordered SSE frames, omitted the terminal [DONE] frame, coalesced chunks into buffer stalls exceeding coalescing_stall_ms ceilings, or suffered excessive jitter variance on any rung (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or endpoint does not expose [PROXY_METRICS] middleware telemetry (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

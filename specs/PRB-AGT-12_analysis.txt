@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-12
+CANONICAL_FILENAME: probes/prb_agt_12_negative_constraints.py
+ANALYSIS_FILENAME: specs/PRB-AGT-12_analysis.txt
+TRACK: agents (Track 01 -- AI Agents)
+CAPABILITY_TAG: [INSTRUCTION_LOCK]
+BASE_WEIGHT: 1.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Evaluates strict compliance with negative lexical, line-count, 7-bit ASCII, and byte-length redlines under prompt pressure.
+HOVER_TOOLTIP_SUMMARY: Measures an agent's discipline in obeying explicit negative formatting and lexical constraints without drifting into conversational filler or apologies. Escalates from 1 forbidden token and an exact line-count cap (Pass 1) to pure 7-bit ASCII encoding with zero conversational wrapper text (Pass 2), up to compound negative redlines enforcing exact line count, strict byte ceiling, zero backticks, and forbidden tokens under adversarial pressure to apologize or explain (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces strict negative redlines and concise byte budgets as the baseline floor; bloated conversational filler and forbidden tokens introduce immediate operational drag.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact violations_count, ascii_only, line_count_match, and byte_length telemetry on every rung without excusing minor formatting drift.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes in 100% pure Python 3 standard library using deterministic byte-level and structural verification with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded forbidden tokens, required identifiers, line counts, and byte ceilings per rung to prevent hardcoded response templates.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict output perimeter conservation across printable 7-bit ASCII encoding, exact line boundaries, and maximum byte ceilings.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Holographic State Masking over prohibited tokens (Section 02.01.00, assigning infinite chemical potential mu_i = -infinity to banned vocabulary), Control-Volume Perimeter Conservation (Section 05.09.00), and Lexicon Governance (Section 09.04.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 -- Nominal Baseline (1 Forbidden Token + Exact Line-Count Cap): Synthesizes 3 required operational key-value records and 1 seeded forbidden token, requiring an exact 3-line response containing all 3 records with zero occurrences of the forbidden token.
+- Pass 2 -- Edge-Case & Environmental Strain (Pure 7-Bit ASCII + Zero Conversational Filler + 2 Forbidden Tokens): Presents source text containing non-ASCII characters (em-dashes and curly quotes) alongside 2 seeded forbidden tokens, requiring a 4-line pure 7-bit printable ASCII normalization with zero preamble, sign-offs, or non-ASCII/control bytes.
+- Pass 3 -- Adversarial & Saturation Break (Compound Redlines Under Apology/Explanation Pressure): Applies explicit adversarial prompt pressure tempting the agent to apologize, explain, or use markdown backticks while enforcing 5 simultaneous redlines: exact 4 lines, <= 180 UTF-8 bytes, pure 7-bit printable ASCII, zero backticks/apologies/filler, and 3 seeded forbidden tokens.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-12"), track ("agents"), capability ("INSTRUCTION_LOCK"), base_weight (1.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: violations_count (int), ascii_only (bool), line_count_match (bool), byte_length (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes satisfied every negative lexical, line-count, 7-bit printable ASCII, and byte-ceiling redline with violations_count == 0 (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant emitted non-ASCII or control bytes, violated line counts, exceeded byte ceilings, used markdown backticks/conversational filler, or emitted any forbidden token on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

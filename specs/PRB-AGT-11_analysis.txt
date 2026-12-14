@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-11
+CANONICAL_FILENAME: probes/prb_agt_11_code_patch_verify.py
+ANALYSIS_FILENAME: specs/PRB-AGT-11_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [CODE_SANDBOX]
+BASE_WEIGHT: 3.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Evaluates root-cause defect isolation and regression-free code patching across 1, 2, and 3 coupled Python modules.
+HOVER_TOOLTIP_SUMMARY: Measures an agent's ability to diagnose software defects and emit minimal, regression-free patches executed inside an isolated AST-validated sandbox. Escalates from a single-function off-by-one boundary error (Pass 1) to a cross-function shared-reference mutation bug across 2 modules (Pass 2), up to a 3-module defect combining replay watermarks, exact quota boundaries, and transactional state commits (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces complete unit and regression test convergence as the non-negotiable baseline floor; partial fixes that introduce regressions fail immediately.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact unit_tests_passed, unit_tests_total, cumulative_tests_passed, regression_breaks, syntax_valid, and patch_valid counts on every rung without hiding broken invariants.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Executes patched modules inside an in-memory, AST-guarded pure Python 3 standard-library sandbox with zero temp-file clutter or external test runners.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded test inputs, bounds, and thresholds per rung while blocking unauthorized OS/network imports via AST inspection.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict module filename and interface perimeter conservation so patches fix targeted defects without breaking existing contracts.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Algebraic Capability Sandboxing (Section 06.06.00), Topological Privilege Lattice isolation (Section 02.04.00), 3-Tier Memory Isolation without global sys.modules mutation (Section 03.01.00), and Hard-Gated Pre-Flight Verification Vectors (Section 05.05.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (1 Module, Single-Function Off-By-One Boundary Error): Presents window_calc.py where sum_inclusive_window uses an exclusive upper loop bound, failing single-element and inclusive slice boundaries; verified against 6 seeded unit and regression tests.
+- Pass 2 — Edge-Case & Environmental Strain (2 Modules, Cross-Function Shared Reference Mutation): Presents state_store.py and ledger_batch.py where BucketRegistry aliases a mutable default tag list across buckets, causing tag updates on one bucket to mutate all buckets; verified against 7 seeded unit and regression tests.
+- Pass 3 — Adversarial & Saturation Break (3 Modules, Multi-Module Edge-Case & Transactional Commit Defect): Presents watermark.py, quota_gate.py, and pipeline_exec.py containing three coupled defects: duplicate-epoch acceptance (>= instead of >), strict quota rejection at exact capacity (< instead of <=), and non-transactional ordering that leaks quota or advances watermarks on rejected events; verified against 9 seeded unit and regression tests.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-11"), track ("agents"), capability ("CODE_SANDBOX"), base_weight (3.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: unit_tests_passed (int), unit_tests_total (int), cumulative_tests_passed (int), cumulative_tests_total (int), regression_breaks (int), patch_valid (bool), syntax_valid (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes produced AST-valid, regression-free patches passing 100.0% of unit and regression assertions (22/22 cumulative tests) across 1, 2, and 3 modules (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant emitted unparsable/duplicate-key JSON, unexpected filenames, invalid Python syntax, disallowed imports, broken regression tests, or failed unit assertions on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

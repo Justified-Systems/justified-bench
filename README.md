@@ -1,42 +1,70 @@
-﻿# Justified Bench (10-Probe Metrology Suite)
+# Justified Benchmarks (v2.2.0)
 
-An empirical, zero-dependency hardware metrology harness and state invariant auditor for local LLM inference engines (including `justified_engine`, `llama.cpp`, and `Ollama`).
+Open-source 49-sensor evaluation suite for AI agents, inference runtimes, security guardrails, gateways, and codebase AST / bug-isolation tools.
 
-> **Live Hardware Receipts & Baseline:**  
-> View our verified RTX 5050 baseline run and open community platform slots at [justified-systems.com/benchmarks](https://justified-systems.com/benchmarks).
+- **Zero external dependencies:** 100% pure Python 3 standard library (no pip packages required).
+- **Air-gap ready:** Runs locally on Windows, macOS, and Linux with zero outbound network calls required.
+- **Specification:** JUS-PRB-v1.0.0-ADDENDUM-09 | **License:** MIT
 
-Operates entirely in pure Python 3 standard library with **zero external pip dependencies** (banning `pytest`, `psutil`, `torch`, and `numpy`). Hardware interrogation interfaces directly with OS kernel primitives (`kernel32/psapi`, `nvidia-smi`, `/proc`, and `sysctl`).
+## Repository Contents
 
-## Architecture & Test Taxonomy
-
-### Suite A: Physical Silicon & Transport Probes
-* **Probe 01 (`probe_01_cold_boot_ram.py`):** Cold dispatch latency floor, working set RAM/VRAM baseline, and prefill scaling (25, 250, 1000 tokens).
-* **Probe 03 (`probe_03_concurrency.py`):** Process concurrency saturation knee mapping across a 1-to-64 worker thread ladder.
-* **Probe 04 (`probe_04_vram_mutex.py`):** Cross-process GPU allocation interlocks via named kernel mutexes (`Global\JustifiedVRAMAllocationMutex`).
-* **Probe 05 (`probe_05_sublogit_bypass.py`):** Sustained autoregressive decode velocity (tok/s) and thermal throttling drift.
-* **Probe 08 (`probe_08_pipe_scaling.py`):** Anonymous standard I/O and Named Pipe buffer resilience across a 4 KB to 32 MB data ladder.
-
-### Suite B: Cognitive Agency & State Invariants
-* **Probe 02 (`probe_02_workload_stream.py`):** Directional contracts and RFC 8259 bare JSON schema compliance (rejecting markdown preamble).
-* **Probe 06 (`probe_06_epistemic_void.py`):** Epistemic parameter void trapping (`[DATA_INSUFFICIENT_HALT]` in < 1.0 ms) under missing parameters.
-* **Probe 07 (`probe_07_swar_scrubbing.py`):** In-register sensitive credential and DLP token redaction (`[REDACTED_SECRET_NULL]`).
-* **Probe 09 (`probe_09_semantic_drift_hallucination.py`):** 30-pass greedy determinism ($T=0.0$) and 30-turn contextual invariant retention.
-* **Probe 10 (`probe_10_cognitive_reasoning.py`):** Multi-step arithmetic ALU execution and calendar offset verification (0.0 MAE target).
+- `run_gauntlet.py` -- Standalone local orchestrator (`local_pipe` and `remote_http`).
+- `probes/*.py` -- 49 isolated physical and logical sensors (50 Python files total with harness):
+  - **Step 0 (`cp00`):** `PRB-SYS-00` Substrate & Capability Calibration
+  - **Track 01 (`cp01`):** AI Agents (`PRB-AGT-01` .. `PRB-AGT-15`)
+  - **Track 02 (`cp02`):** Inference Runtime (`PRB-RUN-01` .. `PRB-RUN-09`)
+  - **Track 03 (`cp03`):** Security, Privacy & Governance (`PRB-SEC-01` .. `PRB-SEC-10`)
+  - **Track 04 (`cp04`):** Gateways & Middleware (`PRB-GTW-01` .. `PRB-GTW-08`)
+  - **Track 05 (`cp05`):** Codebase AST & Bug Isolation (`PRB-AST-01` .. `PRB-AST-06`)
+- `specs/*_analysis.txt` -- Paired technical analysis specification for every sensor.
 
 ## Quickstart
 
-Run the master metrology orchestrator against your local execution binary and model weights:
-
 ```bash
-# Windows (Discrete NVIDIA CUDA):
-python run_master_metrology.py --engine justified_engine.exe --model weights\qwen2.5-7b-instruct.gguf --export metrology_run.json
+# Verify all 49 sensors across L1, L2, and L3 locally
+python run_gauntlet.py --self-test
 
-# Linux (POSIX CPU / CUDA):
-python run_master_metrology.py --engine ./justified_engine --model ./weights/qwen2.5-7b-instruct.gguf --export metrology_run.json
+# Evaluate a local binary, script, or runtime over stdin/stdout NDJSON pipes
+python run_gauntlet.py --mode local_pipe --tier L1 --cmd "<your_agent_or_binary_command>"
 
-# macOS (Apple Silicon Metal):
-python run_master_metrology.py --engine ./justified_engine --model ./weights/qwen2.5-7b-instruct.gguf --export metrology_run.json
+# Evaluate a local or remote HTTP API endpoint (OpenAI, Anthropic, MCP, A2A)
+python run_gauntlet.py --mode remote_http --tier L1 --url "https://api.example.com/v1/chat/completions" --dialect openai --model "<model_id>"
 
-License
+# Run a single track checkpoint (cp00..cp05) and merge receipts
+python run_gauntlet.py --mode local_pipe --tier L1 --checkpoint cp05 --cmd "<your_command>"
+python run_gauntlet.py --merge-checkpoints .
+```
 
-MIT License. Built and maintained by Justified Systems (https://justified-systems.com).
+## Structured JSON Wire Modes (`--json-mode`)
+
+| Mode | Behavior |
+| :--- | :--- |
+| `auto` *(default)* | Sends generic `json_object`; upgrades to Draft-07 `response_schema` only if `inspect_substrate` declares `json_schema` in `wire_features`. |
+| `prompt_only` | Strips all wire `response_format` / `response_schema` hints. |
+| `json_object` | Forces generic RFC 8259 JSON object mode. |
+| `json_schema` | Projects Draft-07 `response_schema` for fixed-schema probes (`PRB-AGT-01` remains grammar-exempt; dynamically keyed `PRB-AGT-02` falls back to `json_object`). |
+| `ask` | Interactive terminal selector (falls back to `auto` on non-TTY / CI stdin). |
+
+## Step 0 `inspect_substrate` Handshake v1.0 (`local_pipe`)
+
+Before scored sensors run, `run_gauntlet.py` sends one non-mutating NDJSON line on `stdin`:
+
+```json
+{"action":"inspect_substrate","protocol_version":"1.0","parameters":{"read_only":true}}
+```
+
+Optional native manifest response (1 JSON line on `stdout`; keep diagnostic logs on `stderr`):
+
+```json
+{"capabilities":["JSON_MODE","TOOL_CALL"],"supported_actions":["inspect_substrate","infer"],"workspace_modes":["local_fs"],"supported_extensions":[".py",".ts"],"wire_features":["json_object","json_schema","tools","messages"]}
+```
+
+- Non-LLM tools (AST analyzers, compiled binaries) that omit `infer` from `supported_actions` bypass Stage 2 chat pings and record `delivery_cadence="NON_INFERENCE_TOOL"`.
+- Plain chat wrappers without manifest/telemetry keys fall back cleanly to `legacy_chat_fallback` (`supported_actions=["infer"]`) and skip non-chat tracks without penalty.
+- Override capabilities manually with `--capabilities` or skip the handshake with `--no-handshake`.
+
+## Stateless Private Grading
+
+Running `run_gauntlet.py` writes `justified_gauntlet_receipt.json` locally. To compute a private 5-pillar scorecard in volatile edge RAM (zero server storage), upload the receipt at:
+
+https://justified-systems.com/benchmarks/run

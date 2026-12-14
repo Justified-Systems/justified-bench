@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+justified_gauntlet_receipt.json
+justified_graded_scorecard.json
+checkpoint_*.json

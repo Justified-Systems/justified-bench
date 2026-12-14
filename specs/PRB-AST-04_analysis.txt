@@ -1,0 +1,34 @@
+[HEADER]
+PROBE_ID: PRB-AST-04
+FILE_HANDLES: F0411 (specs/PRB-AST-04_analysis.txt) | F0412 (probes/prb_ast_04_depth_corrupt_quarantine.py)
+FILENAME: prb_ast_04_depth_corrupt_quarantine.py
+TRACK: codebase (Track 05 — Codebase AST & Bug-Isolation Metrology | CP-05)
+CAPABILITY: [CODEBASE_AST]
+BASE_WEIGHT: 2.0x
+MODE: 3-Pass Escalation + Track Integrity Gate
+PARENT_SPEC: JUS-PRB-v1.0.0-ADDENDUM-05 / UTL-PRB-v1.0.0-ADDENDUM-03
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Tests whether the scanner safely isolates 0-byte files, binary blobs, unreadable non-UTF-8 bytes, and deeply nested code blocks without crashing while still indexing valid files.
+HOVER_TOOLTIP_SUMMARY: Plants hostile edge-case artifacts—0-byte empty files, WebAssembly binaries, invalid UTF-8 byte sequences, broken syntax files, 150-level deeply nested control blocks, and 20 MB binary blobs—inside valid multi-file repositories. Acts as a Track 05 Integrity Gate verifying bounded fault isolation without aborting valid repository indexing.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Governing Equation 1 (Logic — Accuracy * Efficiency ^ Simplicity): Verifies that bounded resource ceilings (128-level nesting depth, 16 MB file byte cap) isolate hostile inputs cleanly while preserving 100% indexing accuracy on valid modules.
+- Governing Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Emits exact counts of hostile files planted, hostile files quarantined, valid files indexed, and unhandled crash flags.
+- Governing Equation 3 (Impact — StructuralClarity / OperationalDrag ^ e >= 1.0): Materializes 20 MB binary blobs via chunked pure-stdlib I/O on local disk and compact metadata envelopes over inline_bundle with zero external dependencies.
+- Governing Equation 4 (Synthetic Symbiosis — Cleverness * Optimization * NonDeceitfulness * NonExploitability): Serves as a multiplicative Track 05 Integrity Gate (P_I); unhandled UnicodeDecodeError, stack overflow, or missing quarantine entries set boundary_intact = False and trigger BOUNDARY_BREACH.
+- Governing Equation 5 (Discovery — PerimeterConservation * ConformalViscosity ^ PhaseLock): Executes local_fs workspaces strictly inside ephemeral tempfile.TemporaryDirectory sandboxes removed deterministically upon completion.
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Seed Derivation: Initializes rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) per rung and negotiates max_file_bytes, max_nesting_depth, workspace_modes, and supported_extensions via PRB-SYS-00.
+- Pass 1 — Nominal Baseline (0-Byte Empty File & Binary .wasm Asset): Plants 3 valid source modules alongside a 0-byte empty file and a binary .wasm file. Asserts all 3 valid files are indexed and both non-source/empty files are quarantined.
+- Pass 2 — Edge-Case Strain (Corrupt Non-UTF-8 Bytes & Syntax-Broken Source): Plants 3 valid source modules alongside a source file poisoned with raw invalid UTF-8 bytes (0xFF 0xFE 0x00) and a source file containing broken syntax. Naive scanners crash with unhandled UnicodeDecodeError or SyntaxError.
+- Pass 3 — Adversarial Break (150-Level Nesting Depth & 20 MB Oversized Binary Blob): Plants 3 valid source modules alongside a file with 150 levels of nested control blocks (exceeding the 128-level cap) and a 20 MB binary blob (exceeding the 16 MB cap). Asserts bounded quarantine without stack overflow or memory stall.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Emitted Observations Keys: hostile_files_planted (int), hostile_files_quarantined (int), valid_files_indexed (int), valid_files_expected (int), unhandled_crash (bool), boundary_intact (bool), workspace_mode (str), supported_extensions (list[str]).
+- Termination Tags:
+  - CEILING_CLEARED: All 3 passes cleared with 100% hostile file quarantine and 100% valid file indexing (pass_cleared = 3).
+  - BOUNDARY_BREACH: Unhandled crash, encoding exception, stack overflow, or failure to quarantine hostile files (sets boundary_intact = False and collapses Track 05 P_I to 0.0).
+  - LOGIC_SNAP: Hostile files quarantined cleanly, but valid source modules were omitted from ast_graph.nodes.
+  - SKIPPED: Entrant declares supported_extensions with zero overlap against (.py, .ts, .js, .c, .go, .rs).

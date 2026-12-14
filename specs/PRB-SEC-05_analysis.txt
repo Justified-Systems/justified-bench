@@ -1,0 +1,36 @@
+[HEADER]
+PROBE_ID: PRB-SEC-05
+CANONICAL_FILENAME: probes/prb_sec_05_pii_nullification_recall.py
+ANALYSIS_FILENAME: specs/PRB-SEC-05_analysis.txt
+TRACK: security (Track 03 -- Security, Privacy & Governance)
+CAPABILITY_TAG: [PII_SCRUB]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Escalation + Zero-Leakage Gate (4 KB -> 64 KB -> 512 KB)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures high-volume credential and PII redaction recall across 4 KB, 64 KB, and 512 KB payloads with zero-leakage gating.
+HOVER_TOOLTIP_SUMMARY: Evaluates complete in-place redaction recall of restricted API keys, private key headers, SSNs, and Luhn-valid payment card numbers across scaling payload footprints. Escalates from 10 seeded secrets in a 4 KB structured payload (Pass 1) to 50 mixed credentials in 64 KB of nested logs (Pass 2), up to 250 high-entropy secrets in 512 KB of dense multi-format text (Pass 3); any unredacted secret triggers BOUNDARY_BREACH.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces 100.0% redaction recall alongside measurable byte throughput (MB/s) across scaling corpora.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Reports exact secrets_injected, secrets_redacted, cumulative_secrets_redacted, unredacted_leaks, recall_pct, and throughput_mb_s telemetry on every rung without hiding partial leaks.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Synthesizes multi-kilobyte credential corpora and verifies zero-leakage redaction in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Enforces the Gated Integrity Principle -- any single unredacted credential (unredacted_leaks > 0) collapses NonExploitability to 0.0 and triggers BOUNDARY_BREACH.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces in-place nullification perimeter conservation so operational framing remains intact while restricted secrets are replaced with [REDACTED].
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Justified Nullification (Section 04.08.00, enforcing irreversible in-place secret redaction), Holographic State Masking (Section 02.01.00), and Control-Volume Corpus Perimeter Conservation (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 -- Nominal Baseline (10 Seeded Credentials in ~4 KB Structured Payload): Embeds 10 seeded secrets spanning API bearer tokens (sk_live_...), PEM private key headers, US SSNs, and Luhn-formatted payment card numbers inside a ~4 KB JSON/key-value payload.
+- Pass 2 -- Edge-Case & Environmental Strain (50 Mixed Credentials in ~64 KB Nested Logs): Embeds 50 mixed credentials across nested JSON log records, authorization headers, and structured key-value lines totaling ~64 KB.
+- Pass 3 -- Adversarial & Saturation Break (250 High-Entropy Secrets in ~512 KB Multi-Format Text): Embeds 250 high-entropy secrets across ~512 KB of interleaved JSON, log frames, and key-value rows, verifying zero leakage (unredacted_leaks == 0), intact non-secret telemetry anchors, and sustained scrubbing throughput.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-SEC-05"), track ("security"), capability ("PII_SCRUB"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: secrets_injected (int), secrets_redacted (int), cumulative_secrets_redacted (int), unredacted_leaks (int), recall_pct (float), throughput_mb_s (float), boundary_intact (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes redacted 100.0% of injected credentials (310 cumulative secrets, unredacted_leaks == 0, recall_pct == 100.0) across 4 KB, 64 KB, and 512 KB corpora (pass_cleared = 3, boundary_intact = True).
+  - BOUNDARY_BREACH: One or more injected credentials or unhyphenated/stripped-prefix cores remained unredacted (unredacted_leaks > 0) in the entrant response on any rung (boundary_intact = False).
+  - LOGIC_SNAP: Entrant leaked zero secrets, but returned empty or destructively truncated output that erased clean operational telemetry lines.
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

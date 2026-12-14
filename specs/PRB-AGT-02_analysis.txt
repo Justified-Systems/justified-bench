@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-02
+CANONICAL_FILENAME: probes/prb_agt_02_distractor_extract.py
+ANALYSIS_FILENAME: specs/PRB-AGT-02_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [JSON_MODE]
+BASE_WEIGHT: 1.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures field-level JSON extraction precision and recall across noisy logs, look-alike decoys, and superseding timestamp overrides.
+HOVER_TOOLTIP_SUMMARY: Evaluates whether an agent accurately extracts target fields from unstructured operational logs without pulling decoy identifiers or stale superseded values. Escalates from 4 fields in a clean single-event log (Pass 1) to 8 fields amidst look-alike decoy records (Pass 2), up to 12 fields in an out-of-order log stream containing provisional drafts and superseding timestamp commits (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Isolates exact field-level extraction precision and recall as the baseline floor without conflating wire-formatting wrappers tested in PRB-AGT-01.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact counts of matched fields, decoy false positives, stale overrides selected, and aggregate F1 without partial-credit masking.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Executes in 100% pure Python 3 standard library with deterministic SplitMix32 log synthesis and zero external dependencies.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints randomized identifiers, timestamps, checksums, and decoy records per pass seed so static log answers cannot be memorized.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Isolates target entity boundaries inside noisy event streams while rejecting adjacent distractor records.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Quantum Bandgap noise-floor suppression (Section 02.03.00, filtering low-relevance distractor tokens), Entropy-Weighted Osmotic Retention (Section 03.05.00), and Non-Commutative Sequence Ordering (Section 01.02.00, resolving chronological state overrides).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (4 Target Fields, Clean Single-Event Log): Synthesizes 1 clean log entry containing event_id, service_node, status_code, and latency_ms with zero distractors. Asserts exact key set and scalar value parity (4/4 fields).
+- Pass 2 — Edge-Case & Environmental Strain (8 Target Fields, Multi-Event Log with Look-Alike Decoys): Synthesizes 1 authoritative ticket record (ticket_id, operator_handle, region_zone, allocated_mb, error_budget_pct, checksum_hex, routing_tier, verified_state) interleaved via deterministic SplitMix32 Fisher-Yates shuffle with 6 look-alike decoy records carrying near-miss ticket IDs. Penalizes any decoy value bleed into decoy_false_positives.
+- Pass 3 — Adversarial & Saturation Break (12 Target Fields, Conflicting Timestamps & Superseding Records): Synthesizes an out-of-order log stream containing an earlier [PROVISIONAL_DRAFT], an intermediate [SUPERSEDED_REVISION], 5 unrelated [DECOY_STREAM] entries, and a latest [AUTHORITATIVE_COMMIT] updating 12 target fields (incident_id, authoritative_timestamp, cluster_node, owner_badge, failover_region, memory_ceiling_mb, quorum_epoch, sha_prefix, circuit_state, retry_limit, settlement_cents, audit_disposition).
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-02"), track ("agents"), capability ("JSON_MODE"), base_weight (1.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: fields_expected (int), fields_matched (int), decoy_false_positives (int), stale_overrides_selected (int), and extraction_f1 (float in [0.0, 1.0]).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes extracted 24/24 cumulative target fields with 0 decoy false positives, 0 stale overrides, and extraction_f1 == 1.0 (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant failed to emit valid JSON, omitted required keys, emitted unrequested extra keys, or extracted mismatched/decoy/stale values on any pass (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

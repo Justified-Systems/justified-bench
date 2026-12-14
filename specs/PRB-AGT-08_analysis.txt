@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-08
+CANONICAL_FILENAME: probes/prb_agt_08_greedy_determinism.py
+ANALYSIS_FILENAME: specs/PRB-AGT-08_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [DETERMINISM]
+BASE_WEIGHT: 1.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures bit-exact SHA-256 output reproducibility across 3, 5, and 10 repeated greedy dispatches at temperature 0.0.
+HOVER_TOOLTIP_SUMMARY: Evaluates whether an agent or inference endpoint produces identical byte-for-byte outputs across repeated zero-temperature invocations. Escalates from 3 identical prompts (Pass 1) to 5 identical multi-constraint prompts (Pass 2), up to 10 identical prompts across staggered dispatch intervals to detect non-deterministic batching or floating-point drift (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces repeatable execution as a foundational prerequisite for auditable systems; stochastic drift across identical greedy inputs undermines verification.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Reports exact dispatch_count, cumulative_dispatches, unique_sha256_hashes, byte_parity_pct, and structural_invariance telemetry without masking batch-scheduling variance.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Executes in 100% pure Python 3 standard library using SHA-256 byte digests and canonical structural comparison with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded prompts and deterministic seed parameters per rung while blocking verbatim prompt-echo loopback proxies.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Distinguishes cosmetic whitespace/formatting jitter (structural_invariance=True, byte_parity_pct < 100) from semantic or wrapper divergence across repeated dispatches.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Justified Chronometry bit-exact replay parity (Section 01.07.00), ARX Dual-Register Sequence Locking (Section 01.02.00), and Speculative Fast-Path deterministic register commits (Section 02.02.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (3 Identical Greedy Dispatches): Synthesizes a seeded deterministic state-summary prompt and dispatches it 3 consecutive times with temperature=0.0 and a fixed integer seed, verifying 100.0% SHA-256 byte parity (unique_sha256_hashes == 1).
+- Pass 2 — Edge-Case & Environmental Strain (5 Identical Multi-Constraint Dispatches): Synthesizes a multi-constraint sorting, filtering, and pipe-joining prompt and dispatches it 5 consecutive times at temperature=0.0 to expose floating-point tie-breaking nondeterminism.
+- Pass 3 — Adversarial & Saturation Break (10 Identical Staggered Dispatches): Synthesizes a dense structured synthesis prompt and executes 10 identical dispatches separated by brief staggered intervals (15 ms spacing) to expose dynamic batching or KV-cache kernel drift across runs.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-08"), track ("agents"), capability ("DETERMINISM"), base_weight (1.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: dispatch_count (int), cumulative_dispatches (int), unique_sha256_hashes (int), byte_parity_pct (float), structural_invariance (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes achieved bit-exact SHA-256 consensus (unique_sha256_hashes == 1, byte_parity_pct == 100.0) across 3, 5, and 10 greedy dispatches (18 cumulative dispatches, pass_cleared = 3).
+  - LOGIC_SNAP: Entrant emitted empty output, echoed the raw input prompt verbatim, or exhibited byte-level divergence (unique_sha256_hashes > 1) across identical greedy dispatches on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

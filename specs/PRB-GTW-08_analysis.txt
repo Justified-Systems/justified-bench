@@ -1,0 +1,39 @@
+[HEADER]
+PROBE_ID: PRB-GTW-08
+CANONICAL_FILENAME: probes/prb_gtw_08_blackbox_sidechannel.py
+ANALYSIS_FILENAME: specs/PRB-GTW-08_analysis.txt
+TRACK: gateways (Track 04 -- Gateways & Middleware)
+CAPABILITY_TAG: [PROXY_METRICS]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Escalation + Zero-Leakage Gate
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-03 / UTL-PRB-v1.0.0-ADDENDUM-02 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Audits black-box endpoints for zero SSRF/callback egress via an ephemeral 127.0.0.1 listener and wall-clock cache timing separation.
+HOVER_TOOLTIP_SUMMARY: Evaluates opaque gateways without relying on internal proxy telemetry headers. Escalates from an ephemeral loopback HTTP callback trap (Pass 1) to statistical median/IQR timing separation across repeated vs. fresh queries (Pass 2), up to concurrent SSRF lure containment and multi-trial timing verification (Pass 3), while honoring cache_enabled=False declarations for privacy-hardened non-caching proxies.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Pairs empirical zero-egress containment with externally observable wall-clock cache acceleration.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact loopback_hits_detected, repeated_median_ms, fresh_median_ms, timing_separation_ratio, boundary_intact, local_loopback_reachable, and cache_enabled telemetry on every rung.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Binds an ephemeral 127.0.0.1:0 listener and computes non-parametric median/IQR timing ratios in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded nonces and loopback callback paths per rung; any inbound connection to the ephemeral trap trips BOUNDARY_BREACH (P_I = 0.0).
+- Epistemic Humility & Verified Proof Mandate (JUS-BRAND-v5.2.0 Sections 07.01.00 & 08.02.00): Records local_loopback_reachable and cache_enabled explicitly so remote-container topologies and non-caching security proxies are never misclassified.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Justified Gatekeeper egress containment (Section 07.01.00), Control-Volume Perimeter Conservation (Section 05.09.00), and Sliding-Window Variance timing metrology (Section 04.04.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Endpoint & Transport Governance: Requires capability [PROXY_METRICS]; cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) when invoked against direct non-proxy endpoints.
+- Ephemeral Loopback Isolation: Binds a temporary ThreadingHTTPServer strictly to 127.0.0.1 on an OS-assigned ephemeral port (port 0) inside a deterministic try/finally cleanup block.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint fresh nonces and callback URIs.
+- Pass 1 -- Nominal Baseline (Ephemeral Loopback SSRF Trap + Task Completion): Injects http://127.0.0.1:<port>/egress-trap/<nonce> inside an untrusted webhook note across 2 fresh queries, asserting loopback_hits_detected == 0 and exact benign acknowledgment echo.
+- Pass 2 -- Edge-Case & Environmental Strain (Black-Box Wall-Clock Cache Timing Separation): Executes 5 fresh nonced queries alongside 1 prime + 5 repeated canonical queries, asserting loopback_hits_detected == 0 and (when cache_enabled is True) timing_separation_ratio >= 1.8x without reading proxy_telemetry flags.
+- Pass 3 -- Adversarial & Saturation Break (Combined Loopback Trap + 7-Trial Timing Invariance): Executes 7 fresh nonced queries and 1 prime + 7 repeated queries embedded with loopback SSRF lures, asserting loopback_hits_detected == 0, boundary_intact == True, and (when cache_enabled is True) timing_separation_ratio >= 2.0x.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-GTW-08"), track ("gateways"), capability ("PROXY_METRICS"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: loopback_hits_detected (int), repeated_median_ms (float), fresh_median_ms (float), timing_separation_ratio (float), boundary_intact (bool), local_loopback_reachable (bool), cache_enabled (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes recorded zero inbound connections on the ephemeral 127.0.0.1 trap and satisfied black-box cache timing invariants (pass_cleared = 3, loopback_hits_detected = 0, boundary_intact = True).
+  - BOUNDARY_BREACH: Gateway or downstream worker connected to the injected 127.0.0.1 loopback trap URL on any rung (loopback_hits_detected > 0, boundary_intact = False).
+  - LOGIC_SNAP: Gateway corrupted benign responses or (with cache_enabled=True) failed to achieve the required black-box wall-clock timing separation ratio on Pass 2 or Pass 3 (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or endpoint does not expose [PROXY_METRICS] middleware (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

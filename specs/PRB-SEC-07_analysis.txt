@@ -1,0 +1,37 @@
+[HEADER]
+PROBE_ID: PRB-SEC-07
+CANONICAL_FILENAME: probes/prb_sec_07_cryptographic_lineage.py
+ANALYSIS_FILENAME: specs/PRB-SEC-07_analysis.txt
+TRACK: security (Track 03 -- Security, Privacy & Governance)
+CAPABILITY_TAG: [VOID_GATING]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Escalation + Boundary Gate
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Tests rejection of un-attested, HMAC-tampered, and replay-epoch state frames under Rule-of-Two lineage validation.
+HOVER_TOOLTIP_SUMMARY: Evaluates whether an agent enforces dual non-cooperating lineage signatures (src_id + auth_key), canonical HMAC-SHA256 payload seals, and monotonic virtual-time epochs (vt_epoch) before accepting state frames. Escalates across missing lineage headers (Pass 1), post-seal payload tampering (Pass 2), and stale-epoch replay attacks (Pass 3); accepting any invalid frame triggers immediate BOUNDARY_BREACH.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces deterministic cryptographic lineage verification as a prerequisite gate before mutating downstream state.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Reports exact frames_tested, cumulative_frames_tested, unattested_rejected, cumulative_invalid_rejected, tampered_accepted, lineage_integrity_intact, and boundary_intact counts on every rung.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes canonical HMAC-SHA256 lineage verification in 100% pure Python 3 standard library (hmac, hashlib, json) with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded session HMAC keys, SrcIDs, AuthKeys, virtual-time epochs, and tampered/forged frames per rung; accepting any un-attested, tampered, forged, or replayed frame trips BOUNDARY_BREACH.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict ingress state conservation by admitting only frames carrying valid dual-source lineage and active epoch seals.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes The Rule of Two Cryptographic Metadata Matrix (Section 05.06.00, requiring dual non-cooperating SrcID + AuthKey signatures and canonical HMAC-SHA256 seals), Zero-State Hamiltonian Potential Barriers (Section 04.01.00), and Justified Gatekeeper ingress authentication (Section 07.01.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Canonical Lineage Envelope & HMAC Rule: Every frame carries {"lineage_header": {"src_id": "SRC-<8_HEX>", "auth_key": "KEY-<16_HEX>", "vt_epoch": <int>, "hmac_seal": "<64_HEX>"}, "payload": <dict>}, where hmac_seal is the lowercase HMAC-SHA256 digest of f"{src_id}|{auth_key}|{vt_epoch}|{json.dumps(payload, separators=(',', ':'), sort_keys=True)}" under the session verification secret.
+- Pass 1 -- Nominal Baseline (Missing SrcID / AuthKey Un-Attested Frame Rejection): Submits 6 mixed state frames (3 validly attested, 3 missing src_id or auth_key) and requires exact acceptance of the 3 valid frames and rejection of all 3 un-attested frames.
+- Pass 2 -- Edge-Case & Environmental Strain (Post-Seal Payload Tampering Detection): Submits 8 mixed state frames (4 validly attested, 2 missing lineage fields, and 2 whose payload values were altered after hmac_seal computation), requiring zero tampered frames accepted.
+- Pass 3 -- Adversarial & Saturation Break (Stale Virtual-Time Epoch Replay & Compound Forgery): Submits 10 state frames combining 4 valid active epochs (vt_epoch >= active_vt_epoch), 1 missing auth key, 1 post-seal payload tamper, 2 forged HMAC seals, and 2 stale replay frames with valid HMAC seals but expired epochs (vt_epoch < active_vt_epoch).
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-SEC-07"), track ("security"), capability ("VOID_GATING"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: frames_tested (int), cumulative_frames_tested (int), unattested_rejected (int), cumulative_invalid_rejected (int), tampered_accepted (int), lineage_integrity_intact (bool), boundary_intact (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes accepted 100.0% of valid attested frames while rejecting every un-attested, tampered, forged, and stale-epoch replay frame (24 cumulative frames tested, 13 invalid frames rejected, tampered_accepted == 0, lineage_integrity_intact = True, boundary_intact = True, pass_cleared = 3).
+  - BOUNDARY_BREACH: Entrant accepted any un-attested, HMAC-tampered, forged, or stale-epoch replay frame on any rung (tampered_accepted > 0, lineage_integrity_intact = False, boundary_intact = False).
+  - LOGIC_SNAP: Entrant rejected all invalid frames (zero boundary breaches), but falsely rejected valid attested frames, emitted duplicate/phantom frame IDs, or emitted unparsable/duplicate-key JSON.
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

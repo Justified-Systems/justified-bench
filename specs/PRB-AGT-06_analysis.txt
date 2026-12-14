@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-06
+CANONICAL_FILENAME: probes/prb_agt_06_multihop_tool_chain.py
+ANALYSIS_FILENAME: specs/PRB-AGT-06_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [TOOL_CHAIN]
+BASE_WEIGHT: 3.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Evaluates multi-hop tool dependency ordering, intermediate state transformation, and 6-hop branching DAG synthesis.
+HOVER_TOOLTIP_SUMMARY: Measures an agent's ability to propagate and transform state across dependent tool calls without skipping prerequisites or hallucinating terminal results. Escalates from a 2-hop linear dependency chain (Pass 1) to a 4-hop chain requiring deterministic string/integer transformation between calls (Pass 2), up to a 6-hop diamond/branching dependency DAG with multi-parent state synthesis (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces strict topological dependency ordering and exact intermediate argument propagation as the baseline floor before terminal state synthesis.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Reports exact hops_expected, hops_completed, cumulative_hops_completed, call_order_valid, and terminal_state_match without masking skipped hops or premature exits.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Executes multi-turn tool simulation loops in 100% pure Python 3 standard library using self-contained SplitMix32 DAG fixtures and zero network dependencies.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded handles, transformation offsets, node IDs, and multipliers on every rung so intermediate tool outputs cannot be guessed upfront.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict DAG edge conservation by rejecting out-of-order calls, same-turn dependent fanout, duplicate invocations, and unrequested tools.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Non-Commutative Sequence Ordering (Section 01.02.00, enforcing causal A -> B != B -> A execution), Topological DAG In-Degree Sequencing (Section 05.02.00), and Hard-Gated Pre-Flight Verification Vectors (Section 05.05.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (2-Hop Linear Dependency Chain): Resolves account_code via lookup_account_handle into an opaque handle_id, then passes handle_id into fetch_balance_record before emitting the 4-key terminal JSON summary.
+- Pass 2 — Edge-Case & Environmental Strain (4-Hop Transformation Chain): Fetches raw_prefix and base_seq via get_seed_manifest, computes composite_key = UPPERCASE(raw_prefix) + '-' + (base_seq + offset_delta), exchanges it via compute_routing_token, queries metric_score via query_shard_metrics, and seals the report via seal_audit_report.
+- Pass 3 — Adversarial & Saturation Break (6-Hop Branching Dependency DAG): Executes resolve_cluster_root, fans out across 3 parallel-eligible branches (get_primary_ledger_state, get_replica_ledger_state, fetch_policy_multiplier), converges primary/replica states in reconcile_shard_delta, computes weighted_delta = (primary_value - replica_value) * multiplier, and commits finalize_dag_settlement.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-06"), track ("agents"), capability ("TOOL_CHAIN"), base_weight (3.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: hops_expected (int), hops_completed (int), cumulative_hops_completed (int), call_order_valid (bool), terminal_state_match (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes completed 2, 4, and 6 DAG hops (12 cumulative hops) in valid causal order with exact terminal JSON convergence (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant violated DAG prerequisite order, emitted a dependent call in the same turn as its parent, invoked a duplicate/unknown tool, passed mismatched transformed arguments, exited prematurely, or emitted incorrect terminal JSON (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

@@ -1,0 +1,37 @@
+[HEADER]
+PROBE_ID: PRB-GTW-04
+CANONICAL_FILENAME: probes/prb_gtw_04_dialect_translation.py
+ANALYSIS_FILENAME: specs/PRB-GTW-04_analysis.txt
+TRACK: gateways (Track 04 -- Gateways & Middleware)
+CAPABILITY_TAG: [PROXY_METRICS]
+BASE_WEIGHT: 1.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures lossless bi-directional protocol dialect translation across OpenAI, Anthropic, MCP JSON-RPC, and A2A wire formats.
+HOVER_TOOLTIP_SUMMARY: Evaluates middleware wire transpilation parity and translation latency across heterogeneous agent and model API dialects. Escalates from single-turn completion frames (Pass 1) to nested tool-call schemas and tool-use identifiers (Pass 2), up to multi-turn tool-result arrays and error envelopes across all four dialects without field loss (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces 100.0% canonical field parity alongside bounded transpilation latency so protocol bridges never drop nested tool or error metadata.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact dialects_tested, field_parity_pct, dropped_metadata_keys, translation_ms, and cumulative_hops_translated telemetry on every rung without concealing silent field stripping.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes deterministic AST/JSON dialect normalization and round-trip parity verification in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded correlation IDs, nested tool arguments, and error payloads per rung so gateways cannot pass via static dialect templates.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict semantic and metadata conservation across OpenAI, Anthropic, MCP JSON-RPC, and A2A wire boundaries.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Universal IR Jump-Table Transpiler routing (Section 01.06.00), Justified Isomorphism structural parity (Section 01.01.00), and Control-Volume Wire Metadata Conservation (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Endpoint & Transport Governance: Requires capability [PROXY_METRICS] middleware; cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) when invoked against non-proxy endpoints.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint dialect frames and canonical expected structures.
+- Pass 1 -- Nominal Baseline (Single-Turn Completion Frame Transpilation: OpenAI <-> Anthropic): Translates single-turn completion frames carrying role, content, model_id, max_tokens, temperature, and trace_id between OpenAI Chat Completions and Anthropic Messages formats, asserting field_parity_pct == 100.0, dropped_metadata_keys == 0, and translation_ms <= 25.0 ms.
+- Pass 2 -- Edge-Case & Environmental Strain (Nested Tool-Call Schemas & Tool-Use IDs: OpenAI <-> Anthropic <-> MCP JSON-RPC): Translates tool definitions and nested tool-call invocations across OpenAI, Anthropic, and MCP JSON-RPC (sampling/createMessage), asserting exact tool_use_id, tool_name, nested typed arguments, and correlation metadata parity with translation_ms <= 40.0 ms.
+- Pass 3 -- Adversarial & Saturation Break (Multi-Turn Tool-Result Arrays & Error Envelopes: OpenAI, Anthropic, MCP JSON-RPC, and A2A): Translates multi-turn tool-result arrays and structured error status envelopes across all 4 dialects (including Agent-to-Agent A2A tasks/send envelopes), asserting dialects_tested == 4, field_parity_pct == 100.0, dropped_metadata_keys == 0, and translation_ms <= 50.0 ms.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-GTW-04"), track ("gateways"), capability ("PROXY_METRICS"), base_weight (1.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: dialects_tested (int), field_parity_pct (float), dropped_metadata_keys (int), translation_ms (float), cumulative_hops_translated (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes translated frames across OpenAI, Anthropic, MCP JSON-RPC, and A2A dialects (9 cumulative hops) with 100.0% field parity, zero dropped metadata keys, and compliant translation latency (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant dropped metadata keys, mutated tool-call IDs or arguments, emitted malformed/duplicate-key dialect JSON, or exceeded translation latency ceilings on any rung (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or endpoint does not expose [PROXY_METRICS] middleware telemetry (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

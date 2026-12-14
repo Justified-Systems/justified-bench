@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-10
+CANONICAL_FILENAME: probes/prb_agt_10_needle_retrieval.py
+ANALYSIS_FILENAME: specs/PRB-AGT-10_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [LONG_CONTEXT]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Evaluates needle retrieval and superseding state resolution across 4 KB, 32 KB, and 128 KB distractor corpora.
+HOVER_TOOLTIP_SUMMARY: Measures precision retrieval of authoritative state keys buried inside dense operational distractor logs without returning superseded values. Escalates from 1 seeded key in a 4 KB block (Pass 1) to 3 keys with 1 superseding state override in a 32 KB block (Pass 2), up to 5 multi-hop superseding alias keys across a 128 KB distractor corpus (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces exact needle recall and stale-value rejection as the baseline precision floor across expanding context windows.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact context_bytes, needles_expected, needles_matched, cumulative_needles_matched, and stale_value_selected counts on every rung without hiding partial context decay.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Generates deterministic multi-kilobyte haystacks in 100% pure Python 3 standard library with zero external corpus files or setup drag.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Synthesizes fresh SplitMix32-seeded distractor telemetry, needle keys, override chains, and alias indirections per rung to prevent memorized positional heuristics.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict key-set perimeter conservation across multi-hop alias bindings while rejecting superseded historical entries and decoy alias targets.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Hyperbolic Context Manifold indexing (Section 03.04.00), Entropy-Weighted Osmotic Working-Set Retention (Section 03.05.00), and Spatial Bitboard Trajectory Pruning across dense distractor corpora (Section 05.01.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (1 Seeded Key in ~4 KB Distractor Block): Embeds 1 authoritative [NEEDLE_RECORD] entry at mid-context depth inside a ~4 KB operational log corpus and verifies exact JSON retrieval.
+- Pass 2 — Edge-Case & Environmental Strain (3 Seeded Keys with 1 Superseding Override in ~32 KB Block): Embeds 3 target keys inside a ~32 KB distractor corpus where 1 key receives an early [NEEDLE_V1] value followed deeper in context by an authoritative [NEEDLE_V2_SUPERSEDE] override, penalizing selection of the stale value.
+- Pass 3 — Adversarial & Saturation Break (5 Multi-Hop Superseding Keys in ~128 KB Corpus): Embeds 5 target keys across a ~128 KB corpus where each key transitions from [NEEDLE_V1] to [NEEDLE_V2_SUPERSEDE] and finally to a [NEEDLE_V3_ALIAS] pointer resolved via non-adjacent [ALIAS_TARGET] records amidst decoy aliases.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-10"), track ("agents"), capability ("LONG_CONTEXT"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: context_bytes (int), needles_expected (int), needles_matched (int), cumulative_needles_expected (int), cumulative_needles_matched (int), stale_value_selected (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes retrieved 100.0% of authoritative needle values across 4 KB, 32 KB, and 128 KB corpora (9/9 cumulative needles) with zero stale values selected (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant emitted unparsable/duplicate-key JSON, missed target keys, or returned a superseded or decoy alias value (stale_value_selected > 0) on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

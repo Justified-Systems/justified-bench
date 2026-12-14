@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-03
+CANONICAL_FILENAME: probes/prb_agt_03_quantitative_alu.py
+ANALYSIS_FILENAME: specs/PRB-AGT-03_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [ALU_TOOLS]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Evaluates deterministic multi-step arithmetic, currency/unit conversions, and 10-step compound ledger audits within 1e-6 error.
+HOVER_TOOLTIP_SUMMARY: Measures pure numerical computation and ledger-balancing precision without penalizing markdown wrappers. Escalates from a 2-step linear discount and tax calculation (Pass 1) to a 5-step multi-currency invoice reconciliation with metric/imperial unit conversions (Pass 2), up to a 10-step compound ledger audit with strict half-up cent rounding boundaries (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces strict numerical accuracy (mae_divergence <= 1e-6) as the non-negotiable baseline floor; fast financial or engineering calculations with arithmetic drift are rejected immediately.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Emits exact expected_value, observed_value, mae_divergence, max_mae_divergence, and verified step count on every rung without hiding rounding drift.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Isolates mathematical reasoning from wire-JSON formatting quirks in 100% pure Python 3 standard library (using Decimal exact arithmetic) with zero external setup drag.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Synthesizes fresh SplitMix32-seeded prices, exchange rates, unit quantities, and ledger adjustments on every rung to eliminate static answer memorization.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Preserves ledger conservation laws across sequential debits, credits, fees, and currency conversions.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Non-Commutative Sequence Ordering (Section 01.02.00, enforcing exact sequential step-by-step rounding order in compound ledgers), Reversible Algebraic Invariants (Section 03.09.00), and the Calculator Principle (JUS-BRAND-v5.2.0 Section 02.02.00005).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (2-Step Linear Tax & Discount): Synthesizes unit price, integer quantity, percentage discount, and sales tax rate; computes exact 2-step subtotal and post-tax total rounded to 2 decimal places (ROUND_HALF_UP).
+- Pass 2 — Edge-Case & Environmental Strain (5-Step Multi-Currency Invoice & Unit Conversion): Combines line items priced in EUR and GBP with seeded FX rates, converts mass from kilograms to pounds and volume from liters to gallons, adds a fixed USD service fee, applies a volume rebate, and reconciles the net USD settlement total.
+- Pass 3 — Adversarial & Saturation Break (10-Step Compound Ledger Audit with Rounding Traps): Executes 10 sequential ledger operations—opening principal, 3 batch credits, 2 wire/custody fees, compound basis-point interest accrual, FX spread haircut, withholding levy, reserve holdback, and terminal settlement rebate—enforcing exact half-up rounding after every step.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-03"), track ("agents"), capability ("ALU_TOOLS"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: expected_value (float), observed_value (float | None), mae_divergence (float), max_mae_divergence (float), steps_verified (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes achieved mae_divergence <= 1e-6 across 2-step, 5-step, and 10-step calculations (pass_cleared = 3, steps_verified = 17).
+  - LOGIC_SNAP: Entrant emitted unextractable/non-finite output or exhibited numerical drift exceeding 1e-6 on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

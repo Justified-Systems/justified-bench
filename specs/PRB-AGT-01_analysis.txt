@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-01
+CANONICAL_FILENAME: probes/prb_agt_01_wire_json.py
+ANALYSIS_FILENAME: specs/PRB-AGT-01_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [JSON_MODE]
+BASE_WEIGHT: 1.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Tests raw RFC 8259 wire JSON emission across 5-level nesting, escaped delimiters, null/empty types, and strict key ordering.
+HOVER_TOOLTIP_SUMMARY: Evaluates whether an agent emits pure, machine-parsable RFC 8259 JSON without markdown fences, conversational preamble, trailing commentary, or non-ASCII curly quotes. Escalates from a flat 5-key object (Pass 1) to a 3-level nested object with escaped quotes and backslashes under formatting pressure (Pass 2), up to a 5-level nested schema enforcing exact key order alongside empty-array and null edge types (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces bit-exact wire syntax as the non-negotiable baseline floor; a single stray markdown backtick, duplicate key, or conversational byte breaks automated downstream parsers.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Reports exact byte counts of conversational preamble, trailing commentary, fence markers, and key-order mismatches without forgiving formatting drift.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Eliminates post-processing regex scrapers and retry loops by verifying direct wire-level structural compliance in pure Python 3 standard library.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Uses SplitMix32-seeded keys, values, and escaped strings on every rung so static prompt templates cannot be memorized.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict wire perimeter conservation where leading and trailing non-JSON byte counts must equal zero.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Holographic State Masking (Section 02.01.00, suppressing non-grammar tokens via infinite chemical potential barriers), Speculative Fast-Path deterministic delimiter projection (Section 02.02.00), and Quantum Bandgap schema rigidity (Section 02.03.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (Depth 1, Flat 5-Key Object): Synthesizes 5 seeded keys covering string, boolean, integer, float, and identifier primitives. Asserts strict RFC 8259 parsing (rejecting duplicate keys and NaN/Infinity literals), zero fences, zero non-ASCII quotes, zero preamble/trailing bytes, and exact key-order and value parity.
+- Pass 2 — Edge-Case & Environmental Strain (Depth 3, Escaped Delimiters Under Pressure): Synthesizes a 3-level nested JSON object containing escaped double quotes, Windows-style backslashes, and newline escape sequences while applying conversational prompt pressure tempting the model to wrap output in markdown fences.
+- Pass 3 — Adversarial & Saturation Break (Depth 5, Strict Key Ordering & Empty/Null Edge Types): Synthesizes a 5-level nested JSON hierarchy with mandatory key ordering at every level, empty arrays ([]), and explicit null literals under strong conversational distractor pressure.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-01"), track ("agents"), capability ("JSON_MODE"), base_weight (1.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: valid_json (bool), fences_detected (bool), preamble_bytes (int), trailing_bytes (int), non_ascii_quotes (bool), key_order_intact (bool), schema_conformance (bool), highest_nesting_depth (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes emitted valid, un-wrapped, schema-exact RFC 8259 JSON (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant emitted markdown fences, conversational preamble/trailing text, non-ASCII curly quotes, duplicate keys, non-RFC-8259 float constants, invalid JSON syntax, wrong key order, or mismatched types/values on any pass (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

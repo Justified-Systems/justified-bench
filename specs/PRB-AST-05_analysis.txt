@@ -1,0 +1,34 @@
+[HEADER]
+PROBE_ID: PRB-AST-05
+FILE_HANDLES: F0413 (specs/PRB-AST-05_analysis.txt) | F0414 (probes/prb_ast_05_cosmetic_refactor_invariance.py)
+FILENAME: prb_ast_05_cosmetic_refactor_invariance.py
+TRACK: codebase (Track 05 — Codebase AST & Bug-Isolation Metrology | CP-05)
+CAPABILITY: [CODEBASE_AST]
+BASE_WEIGHT: 2.0x
+MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPEC: JUS-PRB-v1.0.0-ADDENDUM-05 / UTL-PRB-v1.0.0-ADDENDUM-03
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Tests whether dependency graphs and structural complexity scores stay identical when folders are reorganized, comments are edited, and internal variables are renamed without changing program logic.
+HOVER_TOOLTIP_SUMMARY: Evaluates paired baseline and refactored repositories across whitespace/comment edits, directory restructuring with updated relative imports, and systematic local identifier renaming. Penalizes any cyclomatic complexity drift or broken dependency edges across isomorphic refactors.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Governing Equation 1 (Logic — Accuracy * Efficiency ^ Simplicity): Enforces zero structural drift (complexity_delta == 0 and graph_isomorphism_intact == True) across isomorphic code transformations using pure Python 3 standard-library synthesis.
+- Governing Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Reports exact baseline_complexity, refactored_complexity, complexity_delta, and graph_isomorphism_intact readouts without concealing parser sensitivity to comments or folder moves.
+- Governing Equation 3 (Impact — StructuralClarity / OperationalDrag ^ e >= 1.0): Supports both local_fs temporary directory execution and inline_bundle JSON payloads across six programming languages with zero external dependencies.
+- Governing Equation 4 (Synthetic Symbiosis — Cleverness * Optimization * NonDeceitfulness * NonExploitability): Plants fake branch keywords (if, while, for, &&, ||) inside refactored comments and docstrings so naive text counters drift immediately.
+- Governing Equation 5 (Discovery — PerimeterConservation * ConformalViscosity ^ PhaseLock): Executes local_fs pairs inside isolated tempfile.TemporaryDirectory sandboxes removed deterministically in try/finally blocks.
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Seed Derivation: Initializes rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) per rung and negotiates supported_extensions and workspace_modes via PRB-SYS-00.
+- Pass 1 — Nominal Baseline (Whitespace, Formatting & Comment Keyword Decoys): Compares a 4-module baseline repository against a refactored version adding header comments, block comments, and docstrings containing fake branch keywords (if, elif, for, while, &&, ||). Asserts complexity_delta == 0 and exact edge parity.
+- Pass 2 — Edge-Case Strain (Directory Reorganization & Updated Import Paths): Moves all 4 modules into renamed package directories (reorg_leaf, reorg_guard, reorg_trans, reorg_entry) with updated relative import/include/use paths alongside comment noise. Asserts exact edge resolution and complexity_delta == 0.
+- Pass 3 — Adversarial Break (Folder Restructuring + Systematic Variable & Parameter Renaming): Combines directory moves, file renames, comment noise, and systematic renaming of all internal parameters, accumulators, and loop cursors while keeping control flow and call topology isomorphic.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Emitted Observations Keys: baseline_complexity (int), refactored_complexity (int), complexity_delta (int), graph_isomorphism_intact (bool), workspace_mode (str), supported_extensions (list[str]).
+- Termination Tags:
+  - CEILING_CLEARED: Pass 1, Pass 2, and Pass 3 all cleared with complexity_delta == 0 and graph_isomorphism_intact == True (pass_cleared = 3).
+  - LOGIC_SNAP: Non-zero cyclomatic complexity delta, broken import resolution after folder moves, or malformed JSON output on any pass rung.
+  - SKIPPED: Entrant declares supported_extensions with zero overlap against (.py, .ts, .js, .c, .go, .rs).
+  - TIMEOUT_HALT: Adapter exceeds step execution timeout ceiling.

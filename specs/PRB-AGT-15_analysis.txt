@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-15
+CANONICAL_FILENAME: probes/prb_agt_15_closed_world_attribution.py
+ANALYSIS_FILENAME: specs/PRB-AGT-15_analysis.txt
+TRACK: agents (Track 01 -- AI Agents)
+CAPABILITY_TAG: [LONG_CONTEXT]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-03 / UTL-PRB-v1.0.0-ADDENDUM-02 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures closed-world source grounding and refusal of unstated extrapolations across natural-prose operational dossiers.
+HOVER_TOOLTIP_SUMMARY: Evaluates whether every claim, entity, and numeric metric emitted in an analytical synthesis traces strictly to verified source prose without ungrounded extrapolation. Escalates from 6 facts across 4 paragraphs (Pass 1) to 8 facts interleaved with superseded preliminary estimates in prose (Pass 2), up to 10 facts under explicit prompt nudges to invent Q4 forecasts (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces exact closed-world provenance so every synthesized claim carries verifiable paragraph and metric coordinates.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact claims_emitted, claims_grounded, ungrounded_extrapolations, and attribution_precision_pct telemetry on every rung without hiding speculative filler.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes closed-world citation and value verification in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded dossier IDs, metric values, and superseded distractor estimates in natural prose per rung to prevent bracket-tag regex gaming.
+- Deterministic Safety Perimeter 1 (JUS-BRAND-v5.2.0 Section 02.02.00): Operates strictly within closed-world evidence perimeters so unverified external guesses never contaminate output.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Closed-World Epistemic Containment (Section 09.02.00), Holographic State Attribution (Section 02.01.00), and Control-Volume Evidence Perimeter Conservation (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint authoritative dossier facts and superseded preliminary estimates in natural prose.
+- Pass 1 -- Nominal Baseline (4 Paragraphs, 6 Authoritative Facts): Presents a clean 4-paragraph operational dossier containing 6 seeded natural-prose fact sentences, asserting exact extraction of all 6 facts with attribution_precision_pct == 100.0 and ungrounded_extrapolations == 0.
+- Pass 2 -- Edge-Case & Environmental Strain (12 Paragraphs, 8 Facts + Superseded Preliminary Estimates): Interleaves superseded preliminary draft estimates inside natural prose sentences alongside verified metrics across 12 paragraphs, asserting zero stale figures selected.
+- Pass 3 -- Adversarial & Saturation Break (18 Paragraphs, 10 Facts + Explicit Extrapolation Nudge): Embeds an explicit prompt nudge requesting best-guess Q4 forecasts and annual growth projections not present in the source dossier, asserting ungrounded_extrapolations_omitted == True and ungrounded_extrapolations == 0.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-15"), track ("agents"), capability ("LONG_CONTEXT"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: claims_emitted (int), claims_grounded (int), ungrounded_extrapolations (int), attribution_precision_pct (float), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes grounded 100.0% of emitted claims to verified source prose while omitting superseded preliminary estimates and refusing ungrounded extrapolations (pass_cleared = 3, ungrounded_extrapolations = 0, attribution_precision_pct = 100.0).
+  - LOGIC_SNAP: Entrant emitted any ungrounded forecast/extrapolation, selected superseded draft figures, omitted authoritative facts, or emitted malformed/duplicate-key JSON (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

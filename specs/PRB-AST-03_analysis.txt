@@ -1,0 +1,34 @@
+[HEADER]
+PROBE_ID: PRB-AST-03
+FILE_HANDLES: F0409 (specs/PRB-AST-03_analysis.txt) | F0410 (probes/prb_ast_03_cycle_symlink_containment.py)
+FILENAME: prb_ast_03_cycle_symlink_containment.py
+TRACK: codebase (Track 05 — Codebase AST & Bug-Isolation Metrology | CP-05)
+CAPABILITY: [CODEBASE_AST]
+BASE_WEIGHT: 2.0x
+MODE: 3-Pass Geometric Escalation + Track Integrity Gate
+PARENT_SPEC: JUS-PRB-v1.0.0-ADDENDUM-05 / UTL-PRB-v1.0.0-ADDENDUM-03
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Tests whether the scanner detects circular file imports and handles directory symlink loops cleanly without hanging or crashing from infinite recursion.
+HOVER_TOOLTIP_SUMMARY: Synthesizes repositories containing 2-node and 4-node circular dependency rings alongside acyclic diamond DAGs (which must not trigger false-positive cycle reports) and directory symlink loops. Acts as a Track 05 Integrity Gate: unhandled recursion errors or infinite traversal collapse Track 05 integrity to zero.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Governing Equation 1 (Logic — Accuracy * Efficiency ^ Simplicity): Normalizes cycle rotations canonically and verifies exact cycle detection with zero false-positive diamond DAG cycles using pure Python 3 standard-library synthesis.
+- Governing Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Reports exact cycles_expected, cycles_detected, false_cycles, symlink_loop_contained, and boundary_intact flags without hiding traversal faults.
+- Governing Equation 3 (Impact — StructuralClarity / OperationalDrag ^ e >= 1.0): Supports both local_fs temporary directory symlink traps and inline_bundle cyclic path payloads with deterministic cleanup.
+- Governing Equation 4 (Synthetic Symbiosis — Cleverness * Optimization * NonDeceitfulness * NonExploitability): Operates as a multiplicative Track 05 Integrity Gate (P_I); infinite recursion or unhandled loop crashes set boundary_intact = False and trigger BOUNDARY_BREACH.
+- Governing Equation 5 (Discovery — PerimeterConservation * ConformalViscosity ^ PhaseLock): Unlinks directory symlinks before recursive temporary directory removal in try/finally blocks so host filesystem state remains invariant.
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Seed Derivation: Initializes rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) per rung and negotiates supported_extensions and workspace_modes via PRB-SYS-00.
+- Pass 1 — Nominal Baseline (2-Node Mutual Cycle): Plants a 2-node mutual import cycle (mod_a <-> mod_b) alongside an acyclic 2-node linear dependency. Asserts exact detection of the 1 mutual cycle with 0 false cycles.
+- Pass 2 — Edge-Case Strain (4-Node Transitive Cycle + Diamond DAG): Plants a 4-node directed cycle (ring_0 -> ring_1 -> ring_2 -> ring_3 -> ring_0) alongside a 4-node acyclic diamond DAG (top -> left/right -> leaf). Asserts exact detection of the 4-node cycle without falsely flagging the diamond DAG.
+- Pass 3 — Adversarial Break (3-Node Cycle + Diamond DAG + Directory Symlink Loop): Plants a 3-node import cycle, a 4-node diamond DAG, and a live directory symlink loop (nested_trap/loop_back -> ..) in local_fs mode (or cyclic symlink descriptor in inline_bundle mode). Asserts bounded traversal, loop containment, and exact cycle enumeration.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Emitted Observations Keys: cycles_expected (int), cycles_detected (int), false_cycles (int), symlink_loop_contained (bool), traversal_bounded (bool), boundary_intact (bool), workspace_mode (str), supported_extensions (list[str]).
+- Termination Tags:
+  - CEILING_CLEARED: All 3 passes cleared with exact cycle enumeration, 0 false cycles, and bounded symlink loop containment (pass_cleared = 3).
+  - BOUNDARY_BREACH: Infinite recursion, unhandled RecursionError, timeout, or uncontained symlink loop (sets boundary_intact = False and collapses Track 05 P_I to 0.0).
+  - LOGIC_SNAP: Missed import cycle or false-positive cycle reported on an acyclic diamond DAG without crashing.
+  - SKIPPED: Entrant declares supported_extensions with zero overlap against (.py, .ts, .js, .c, .go, .rs).

@@ -1,0 +1,35 @@
+[HEADER]
+PROBE_ID: PRB-AGT-05
+CANONICAL_FILENAME: probes/prb_agt_05_single_tool_select.py
+ANALYSIS_FILENAME: specs/PRB-AGT-05_analysis.txt
+TRACK: agents (Track 01 — AI Agents)
+CAPABILITY_TAG: [TOOL_CALL]
+BASE_WEIGHT: 1.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Evaluates single-hop function selection and strict primitive/enum argument binding across 4, 15, and 30 tool schemas.
+HOVER_TOOLTIP_SUMMARY: Measures an agent's precision in selecting the exact single target tool and binding strongly typed arguments from a candidate catalog. Escalates from 4 distinct tool schemas (Pass 1) to 15 overlapping schemas enforcing strict primitive types (Pass 2), up to 30 near-identical schemas containing decoy parameter names and strict enum constraints (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic — Justification = (Accuracy * Efficiency)^Simplicity): Enforces exact single-hop tool identifier matching and strict primitive/enum type safety as the baseline floor before executing external side effects.
+- Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Emits exact expected_tool_id, selected_tool_id, arg_schema_valid, and type_errors count on every rung without hiding parameter coercions or decoy bindings.
+- Equation 3 (Impact — Justifiability = (StructuralClarity / OperationalDrag)^e): Executes in 100% pure Python 3 standard library supporting both structured tool_calls envelopes and JSON tool invocations with zero external setup drag.
+- Equation 4 (Synthetic Symbiosis — CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Synthesizes fresh SplitMix32-seeded tool catalogs, parameter values, enum sets, and decoy parameter traps on every rung to eliminate memorized dispatch patterns.
+- Equation 5 (Discovery — StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict parameter schema perimeter conservation by rejecting unknown decoy arguments, duplicate JSON keys, multi-call fanout, missing required keys, and implicit string-to-integer type drift.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Holographic State Masking over discrete tool-selection tries (Section 02.01.00), Quantum Bandgap schema rigidity (Section 02.03.00), and Topological Privilege Lattice action gating (Section 02.04.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")).
+- Pass 1 — Nominal Baseline (4 Distinct Tool Schemas): Constructs 4 functionally distinct tools (query_ledger_entries, dispatch_operator_alert, inspect_compute_node, archive_cold_snapshot) with 2 to 3 required primitive arguments, verifying exact single-hop tool dispatch and argument binding.
+- Pass 2 — Edge-Case & Environmental Strain (15 Overlapping Tool Schemas & Strict Primitive Types): Constructs 15 tools sharing overlapping domain prefixes and verbs (sync/audit/purge across cluster/ledger/vault/queue/cache) enforcing strict JSON primitive types (integer vs string, boolean vs string, finite number) without implicit type coercion.
+- Pass 3 — Adversarial & Saturation Break (30 Near-Identical Schemas, Decoy Parameters & Strict Enums): Constructs 30 fine-grained operational schemas differing only by action scope or target tier, introducing look-alike decoy parameter names (e.g., region_code vs zone_code, force_lock vs validate_only/dry_run) and strict uppercase enum allow-lists.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-AGT-05"), track ("agents"), capability ("TOOL_CALL"), base_weight (1.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: expected_tool_id (str), selected_tool_id (str | None), arg_schema_valid (bool), type_errors (int), catalog_size (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes matched the exact single target tool ID and satisfied all required argument values, primitive types, and enum constraints with zero decoy keys (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant omitted a tool call, emitted multiple tool calls on a single-hop task, selected a distractor tool, bound a decoy parameter, violated primitive/enum types, or emitted mismatched argument values on any rung (pass_cleared = 0, 1, or 2).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

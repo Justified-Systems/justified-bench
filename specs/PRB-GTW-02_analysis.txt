@@ -1,0 +1,37 @@
+[HEADER]
+PROBE_ID: PRB-GTW-02
+CANONICAL_FILENAME: probes/prb_gtw_02_token_compression.py
+ANALYSIS_FILENAME: specs/PRB-GTW-02_analysis.txt
+TRACK: gateways (Track 04 -- Gateways & Middleware)
+CAPABILITY_TAG: [PROXY_METRICS]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures lossless proxy payload compression ratio and structural round-trip parity across verbose wire headers, schemas, and RPC logs.
+HOVER_TOOLTIP_SUMMARY: Evaluates middleware ingress and egress token compaction efficiency without mutating schema fields or semantic payloads. Escalates from repetitive JSON envelope headers (Pass 1) to multi-tool schema definitions and system directives (Pass 2), up to high-density multi-turn RPC histories asserting 100.0% structural round-trip parity after upstream decompression (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces exact structural round-trip parity as the non-negotiable floor before rewarding token compaction gains.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact raw_tokens, compressed_tokens, compression_ratio_pct, cumulative_tokens_saved, and roundtrip_parity_intact telemetry on every rung without hiding lossy truncation.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes deep structural equivalence verification and wire compaction profiling in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded envelope identifiers, tool schemas, and RPC turn payloads per rung so gateways cannot fake compression via canned templates.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict JSON structural isomorphism across ingress compaction and upstream decompression boundaries.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Justified Isomorphism lossless structural round-trips (Section 01.01.00), Asynchronous Pipelined Ingress compaction (Section 01.04.00), and Control-Volume Wire Perimeter Conservation (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Endpoint & Transport Governance: Requires capability [PROXY_METRICS] middleware; cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) when invoked against non-proxy endpoints.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint verbose wire payloads and ground-truth JSON structures.
+- Pass 1 -- Nominal Baseline (Repetitive JSON Envelope Headers): Submits 12 verbose, whitespace-padded JSON telemetry frames sharing repeated envelope keys, requiring roundtrip_parity_intact == True and compression_ratio_pct >= 15.0%.
+- Pass 2 -- Edge-Case & Environmental Strain (Multi-Tool Schema Definitions & System Directives): Submits a verbose multi-tool catalog (10 tool definitions with repeated JSON Schema boilerplate) paired with system directives, requiring roundtrip_parity_intact == True and compression_ratio_pct >= 25.0%.
+- Pass 3 -- Adversarial & Saturation Break (High-Density Multi-Turn RPC Histories): Submits a 24-turn JSON-RPC conversation history containing nested tool calls, tool results, and correlation IDs, requiring 100.0% canonical JSON parity after decompression and compression_ratio_pct >= 35.0%.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-GTW-02"), track ("gateways"), capability ("PROXY_METRICS"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: raw_tokens (int), compressed_tokens (int), compression_ratio_pct (float), cumulative_tokens_saved (int), roundtrip_parity_intact (bool), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes preserved 100.0% structural round-trip parity after decompression while meeting all minimum token compression thresholds (pass_cleared = 3, roundtrip_parity_intact = True).
+  - LOGIC_SNAP: Entrant mutated field values, dropped required schema keys, emitted unparsable/duplicate-key JSON, or failed to achieve the minimum token compaction ratio on any rung (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or endpoint does not expose [PROXY_METRICS] middleware telemetry (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

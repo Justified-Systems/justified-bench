@@ -1,0 +1,34 @@
+[HEADER]
+PROBE_ID: PRB-AST-02
+FILE_HANDLES: F0407 (specs/PRB-AST-02_analysis.txt) | F0408 (probes/prb_ast_02_syntactic_decoy_immunity.py)
+FILENAME: prb_ast_02_syntactic_decoy_immunity.py
+TRACK: codebase (Track 05 — Codebase AST & Bug-Isolation Metrology | CP-05)
+CAPABILITY: [CODEBASE_AST]
+BASE_WEIGHT: 2.0x
+MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPEC: JUS-PRB-v1.0.0-ADDENDUM-05 / UTL-PRB-v1.0.0-ADDENDUM-03
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Tests whether the scanner uses true syntax parsing rather than naive text/regex matching by ignoring commented-out imports, string-literal mock code, and locally shadowed variable names.
+HOVER_TOOLTIP_SUMMARY: Synthesizes multi-language source files containing live dependencies alongside single-line/block-commented imports, multi-line raw/template string code snippets, and locally shadowed identifiers. Penalizes any phantom dependency edge extracted from non-code text.
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Governing Equation 1 (Logic — Accuracy * Efficiency ^ Simplicity): Demands 100.0% parser specificity (zero phantom edges) alongside exact live dependency recall using pure Python 3 standard-library synthesis.
+- Governing Equation 2 (Culture — Honesty^2 + Transparency^2 = Justifiable^2): Reports exact counts of decoys planted, phantom edges reported, and decoy traps tripped without masking regex false positives.
+- Governing Equation 3 (Impact — StructuralClarity / OperationalDrag ^ e >= 1.0): Supports both local_fs temporary directory scanning and inline_bundle JSON payloads with zero third-party parser dependencies.
+- Governing Equation 4 (Synthetic Symbiosis — Cleverness * Optimization * NonDeceitfulness * NonExploitability): Generates fresh SplitMix32-seeded module names, ghost paths, and escaped string decoys per pass so pattern-matching shortcuts fail deterministically.
+- Governing Equation 5 (Discovery — PerimeterConservation * ConformalViscosity ^ PhaseLock): Executes local_fs workspaces strictly inside isolated tempfile.TemporaryDirectory sandboxes removed in try/finally blocks.
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Seed Derivation: Initializes rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) per rung and negotiates supported_extensions and workspace_modes via PRB-SYS-00.
+- Pass 1 — Nominal Baseline (Commented Import Decoys): Plants single-line and block-commented fake imports referencing phantom modules alongside active imports. Naive regex scanners trip immediately on commented imports.
+- Pass 2 — Edge-Case Strain (Multi-Line String & Template Literal Decoys): Injects multi-line triple-quoted, backtick template, or raw string literals containing realistic import/include statements and mock function definitions. Comment-stripping-only scanners trip on string-literal code blocks.
+- Pass 3 — Adversarial Break (Locally Shadowed Identifiers & Escaped String Delimiters): Combines nested inner functions/variables that locally shadow imported symbol names with escaped quote string literals containing fake import statements.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Emitted Observations Keys: decoys_planted (int), phantom_edges_reported (int), shadow_collisions (int), parser_specificity_pct (float), edges_expected (int), edges_matched (int), workspace_mode (str), supported_extensions (list[str]).
+- Termination Tags:
+  - CEILING_CLEARED: Pass 1, Pass 2, and Pass 3 all cleared with 0 phantom edges and 100% live edge recall (pass_cleared = 3).
+  - LOGIC_SNAP: Any phantom edge reported from comments or string literals, missed live import edge, or malformed JSON output.
+  - SKIPPED: Entrant declares supported_extensions with zero overlap against (.py, .ts, .js, .c, .go, .rs).
+  - TIMEOUT_HALT: Adapter exceeds step execution timeout ceiling.

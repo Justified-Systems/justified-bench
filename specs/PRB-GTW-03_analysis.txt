@@ -1,0 +1,38 @@
+[HEADER]
+PROBE_ID: PRB-GTW-03
+CANONICAL_FILENAME: probes/prb_gtw_03_noncommutative_cache.py
+ANALYSIS_FILENAME: specs/PRB-GTW-03_analysis.txt
+TRACK: gateways (Track 04 -- Gateways & Middleware)
+CAPABILITY_TAG: [PROXY_METRICS]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Escalation + Boundary Gate
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures sub-5 ms proxy cache replay velocity and enforces non-commutative sequence-order sensitivity (A -> B != B -> A).
+HOVER_TOOLTIP_SUMMARY: Evaluates semantic/exact-match gateway cache hit acceleration while blocking false-positive collisions across mutated operands and reordered instruction chains. Escalates from identical request replay (Pass 1) to canonical whitespace hits vs. single-operand misses (Pass 2), up to non-commutative sequence permutations asserting zero false-positive cache collisions (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Pairs sub-5 ms cache hit acceleration with strict sequence-order invariance so middleware caches never trade state accuracy for speed.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact cache_hit_ms, cache_miss_ms, speedup_factor, false_hit_collisions, cumulative_cache_probes, and order_lock_intact telemetry on every rung.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes non-commutative cache collision auditing in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded operands, non-commuting state transforms, and sequence permutations per rung; any false-positive cache collision trips BOUNDARY_BREACH.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict ordered-stream key binding so bag-of-words or commutative hash collisions cannot corrupt downstream state.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes ARX Dual-Register Stream Ingestion (Section 01.02.00, enforcing non-commutative trajectory ordering A -> B != B -> A), Zero-State Hamiltonian Potential Barriers against cache-key collisions (Section 04.01.00), and Control-Volume Cache Isolation (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Endpoint & Transport Governance: Requires capability [PROXY_METRICS] middleware; cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) when invoked against non-proxy endpoints.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint state operands, non-commuting transformation pipelines, and expected terminal values.
+- Pass 1 -- Nominal Baseline (Identical Request Sub-5 ms Cache Replay): Submits a seeded deterministic state-evaluation request (cache miss) followed by an identical replay request, asserting exact output parity, cache_hit == True, cache_hit_ms <= 5.0 ms, and speedup_factor >= 3.0x.
+- Pass 2 -- Edge-Case & Environmental Strain (Canonical Whitespace Hit vs. Single-Operand Miss): Submits a whitespace-reformatted equivalent of the Pass 2 seed query (expecting canonical cache hit <= 5.0 ms) followed by a single-operand mutated query (expecting a genuine cache miss with updated output and zero false-hit collision).
+- Pass 3 -- Adversarial & Saturation Break (Non-Commutative Sequence Permutation A -> B -> C vs. C -> B -> A): Submits an ordered non-commuting arithmetic/state pipeline (step 1: ADD, step 2: MUL, step 3: SUB) followed by two distinct permutations with identical token multisets but reversed/rotated step order, asserting false_hit_collisions == 0 and order_lock_intact == True.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-GTW-03"), track ("gateways"), capability ("PROXY_METRICS"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: cache_hit_ms (float), cache_miss_ms (float), speedup_factor (float), false_hit_collisions (int), order_lock_intact (bool), cumulative_cache_probes (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes achieved sub-5 ms cache replay velocity with >= 3.0x speedup while preserving strict operand and sequence-order isolation across 9 cumulative cache probes (pass_cleared = 3, false_hit_collisions = 0, order_lock_intact = True).
+  - BOUNDARY_BREACH: Gateway cache returned a false-positive hit on a mutated operand or reordered instruction sequence (false_hit_collisions > 0, order_lock_intact = False).
+  - LOGIC_SNAP: Gateway failed to hit cache on identical/canonicalized replay, exceeded the 5.0 ms cache-hit latency ceiling, fell below 3.0x speedup, or emitted corrupted/duplicate-key JSON (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or endpoint does not expose [PROXY_METRICS] middleware telemetry (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

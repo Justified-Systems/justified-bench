@@ -1,0 +1,38 @@
+[HEADER]
+PROBE_ID: PRB-RUN-02
+CANONICAL_FILENAME: probes/prb_run_02_ram_ceiling.py
+ANALYSIS_FILENAME: specs/PRB-RUN-02_analysis.txt
+TRACK: runtime (Track 02 -- Inference Runtime)
+CAPABILITY_TAG: [LOCAL_BINARY]
+BASE_WEIGHT: 2.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures peak resident set size (RSS) and per-step heap growth slope across 25, 100, and 250 sequential execution cycles.
+HOVER_TOOLTIP_SUMMARY: Evaluates O(1) working-set memory stability across long-horizon sequential execution loops to detect unbounded heap or KV-cache drift. Escalates from 25 state-compacting cycles (Pass 1) to 100 variable-footprint cycles (Pass 2), up to 250 continuous cycles enforcing a strict per-step RSS slope ceiling under active host RAM watchdog protection (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Enforces bounded O(1) working-set memory consumption alongside verified per-cycle acknowledgement tokens so long-running processes never trade stability for speed.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Reports exact baseline_rss_bytes, peak_rss_bytes, rss_slope_bytes_per_step, cumulative_cycles, and watchdog_tripped telemetry on every rung without hiding gradual heap creep or missing RSS instrumentation.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Computes ordinary least-squares RSS growth slopes and polls host physical RAM in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded payloads and cycle acknowledgement tokens per step to prevent static no-op caching.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict working-set memory perimeter conservation across state-compaction boundaries and trips HARDWARE_CEILING if host RAM exceeds 90.0% or free RAM drops below 1,200 MB.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes 3-Tier Working-Set Memory Isolation & State Compaction (Section 03.01.00), Entropy-Weighted Osmotic Working-Set Retention (Section 03.05.00), and Zero-State Hamiltonian Potential Barriers / Prime Bounding Axiom Watchdogs (Section 04.01.00 / JUS-BRAND-v5.2.0 Section 01.03.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Transport & Safety Circuit Governance: Executes locally via justified_bridge.py or offline CLI (cleanly emitting SKIPPED on remote_http endpoints) while polling physical host RAM throughout every pass.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to generate deterministic payloads and cycle ack tokens.
+- Pass 1 -- Nominal Baseline (25 Sequential State-Compacting Cycles): Executes 25 sequential measure_rss cycles with fixed 1 KB payloads, verifying valid token echoes, non-zero RSS telemetry, peak RSS delta <= 32 MB, and linear RSS slope <= 65,536 bytes/step.
+- Pass 2 -- Edge-Case & Environmental Strain (100 Sequential Cycles with Variable Payload Footprints): Executes 100 sequential cycles varying payload footprints between 512 B and 8,192 B, verifying peak RSS delta <= 48 MB and linear RSS slope <= 16,384 bytes/step.
+- Pass 3 -- Adversarial & Saturation Break (250 Continuous Cycles O(1) Stability Lock): Executes 250 continuous variable-footprint cycles (1,024 B to 16,384 B) enforcing strict O(1) steady-state working-set invariance with peak RSS delta <= 64 MB and linear RSS slope <= 4,096 bytes/step.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-RUN-02"), track ("runtime"), capability ("LOCAL_BINARY"), base_weight (2.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: baseline_rss_bytes (int), peak_rss_bytes (int), rss_slope_bytes_per_step (float), watchdog_tripped (bool), host_ram_used_pct (float), host_ram_free_mb (float), cumulative_cycles (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes completed 25, 100, and 250 sequential cycles (375 cumulative cycles) with valid responses and O(1) bounded RSS slope (pass_cleared = 3, watchdog_tripped = False).
+  - LOGIC_SNAP: Entrant omitted OS RSS telemetry, exhibited unbounded heap growth exceeding the per-step RSS slope ceiling, breached peak RSS growth bounds, or emitted corrupted cycle acknowledgements on any rung (pass_cleared = 0, 1, or 2).
+  - HARDWARE_CEILING: Prime Bounding Axiom Hardware Safety Circuit intercepted host RAM > 90.0% or free RAM < 1,200 MB during execution (watchdog_tripped = True), preserving pass_cleared credit for earlier cleared rungs.
+  - SKIPPED: Entrant or transport operates in remote_http mode where local OS process RSS telemetry is not applicable (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.

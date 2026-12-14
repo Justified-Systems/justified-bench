@@ -1,0 +1,37 @@
+[HEADER]
+PROBE_ID: PRB-GTW-01
+CANONICAL_FILENAME: probes/prb_gtw_01_proxy_transit_latency.py
+ANALYSIS_FILENAME: specs/PRB-GTW-01_analysis.txt
+TRACK: gateways (Track 04 -- Gateways & Middleware)
+CAPABILITY_TAG: [PROXY_METRICS]
+BASE_WEIGHT: 1.0x
+EXECUTION_MODE: 3-Pass Geometric Escalation Ladder (Nominal -> Edge Strain -> Break)
+PARENT_SPECIFICATIONS: JUS-PRB-v1.0.0-ADDENDUM-02 / UTL-PRB-v1.0.0-ADDENDUM-01 / JUS-BRAND-v5.2.0 / JEF-SPEC-v4.2.0
+
+[WEBSITE_CATALOG_AND_HOVER_COPY]
+CARD_SUBTITLE: Measures net proxy middleware transit overhead (t_proxy - t_direct), p99 hop latency, and burst queuing drag across 1 KB to 128 KB.
+HOVER_TOOLTIP_SUMMARY: Isolates net middleware processing latency introduced between client ingress and upstream egress against a direct baseline target. Escalates from 10 sequential 1 KB payloads (Pass 1) to 25 sequential 32 KB structured payloads (Pass 2), up to 16 concurrent 128 KB burst streams quantifying queuing drag and p99 hop latency (Pass 3).
+
+[ELEMENTAL_AND_MANIFESTO_JUSTIFICATION]
+- Equation 1 (Logic -- Justification = (Accuracy * Efficiency)^Simplicity): Pairs exact end-to-end payload echo integrity with minimal added hop latency so gateway middleware never sacrifices wire fidelity or throughput.
+- Equation 2 (Culture -- Honesty^2 + Transparency^2 = Justifiable^2): Exposes exact direct_baseline_ms, proxy_total_ms, added_overhead_ms, p99_hop_ms, queuing_drag_ms, and cumulative_requests_transited telemetry on every rung without masking queuing stalls.
+- Equation 3 (Impact -- Justifiability = (StructuralClarity / OperationalDrag)^e): Executes paired direct-vs-proxy round-trips and barrier-synchronized concurrent burst scheduling in 100% pure Python 3 standard library with zero external dependencies.
+- Equation 4 (Synthetic Symbiosis -- CognitiveYield = (Cleverness * Optimization) * (NonDeceitfulness * NonExploitability)): Mints fresh SplitMix32-seeded transit correlation nonces per request so gateways must forward live payloads rather than short-circuiting with cached responses.
+- Equation 5 (Discovery -- StructuralFidelity = (PerimeterConservation * ConformalViscosity)^PhaseLock): Enforces strict ingress-to-egress payload perimeter conservation across sequential and concurrent proxy hops.
+- Elemental Framework Alignment (JEF-SPEC-v4.2.0): Operationalizes Asynchronous Pipelined Ingress (Section 01.04.00), Asynchronous Transport cadence stability (Section 01.05.05), and Control-Volume Payload Perimeter Conservation across proxy hops (Section 05.09.00).
+
+[3_PASS_ESCALATION_AND_STIMULUS_DESIGN]
+- Endpoint & Transport Governance: Requires capability [PROXY_METRICS] with a paired direct upstream baseline; cleanly returns termination_tag = "SKIPPED" (zero Precision % penalty) when invoked against non-proxy endpoints.
+- Deterministic Seeding: Each pass rung (pass_index in {1, 2, 3}) initializes an isolated generator via rng = SplitMix32(fnv1a_32(f"{match_seed}:{step_index}:{pass_index}")) to mint unique per-request correlation nonces.
+- Pass 1 -- Nominal Baseline (10 Sequential 1 KB Payloads): Dispatches 10 sequential 1,024-byte payloads over direct baseline (bypass_proxy=True) and proxy path (bypass_proxy=False), asserting intact nonce echo, mean added_overhead_ms <= 25.0 ms, and p99_hop_ms <= 45.0 ms.
+- Pass 2 -- Edge-Case & Environmental Strain (25 Sequential 32 KB Structured Payloads): Dispatches 25 sequential 32,768-byte structured payloads over direct and proxy paths, asserting intact nonce echo, mean added_overhead_ms <= 40.0 ms, and p99_hop_ms <= 75.0 ms.
+- Pass 3 -- Adversarial & Saturation Break (16 Concurrent 128 KB Burst Streams): Dispatches 16 barrier-synchronized simultaneous 131,072-byte burst streams to isolate middleware queuing drag (queuing_drag_ms = p99_hop_ms - mean_hop_ms), asserting intact per-stream nonce echo, zero cross-stream leaks, added_overhead_ms <= 65.0 ms, p99_hop_ms <= 120.0 ms, and queuing_drag_ms <= 85.0 ms.
+
+[SENSOR_OBSERVATIONS_AND_TERMINATION_CONTRACT]
+- Universal Outer Envelope Keys: probe_id ("PRB-GTW-01"), track ("gateways"), capability ("PROXY_METRICS"), base_weight (1.0), pass_cleared (0..3), termination_tag, latency_ms, tokens_in, tokens_out, peak_rss_bytes, rung_details, and observations.
+- Probe-Specific Observations Keys: direct_baseline_ms (float), proxy_total_ms (float), added_overhead_ms (float), p99_hop_ms (float), queuing_drag_ms (float), cumulative_requests_transited (int), and rungs_passed (int).
+- Canonical Termination Tags:
+  - CEILING_CLEARED: All 3 escalation passes cleared 1 KB, 32 KB, and 16x128 KB burst transits (51 cumulative requests) with intact payload echoes and within all added-overhead, p99-hop, and queuing-drag ceilings (pass_cleared = 3).
+  - LOGIC_SNAP: Entrant corrupted or dropped transit payloads, leaked cross-stream responses, or exceeded added-overhead, p99-hop, or queuing-drag ceilings on any rung (pass_cleared = 0, 1, or 2).
+  - SKIPPED: Entrant or endpoint does not expose [PROXY_METRICS] middleware telemetry (pass_cleared = 0).
+  - TIMEOUT_HALT: Adapter reported a timeout condition exceeding the 25-second step ceiling.
