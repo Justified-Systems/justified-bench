@@ -1,4 +1,4 @@
-# Justified Benchmarks (v2.2.0)
+# Justified Benchmarks (v2.2.1)
 
 Open-source 49-sensor evaluation suite for AI agents, inference runtimes, security guardrails, gateways, and codebase AST / bug-isolation tools.
 
@@ -9,7 +9,8 @@ Open-source 49-sensor evaluation suite for AI agents, inference runtimes, securi
 ## Repository Contents
 
 - `run_gauntlet.py` -- Standalone local orchestrator (`local_pipe` and `remote_http`).
-- `probes/*.py` -- 49 isolated physical and logical sensors (50 Python files total with harness):
+- `score_receipt.py` -- Offline raw-telemetry and integrity auditor for `justified_gauntlet_receipt.json` receipts.
+- `probes/*.py` -- 49 isolated physical and logical sensors:
   - **Step 0 (`cp00`):** `PRB-SYS-00` Substrate & Capability Calibration
   - **Track 01 (`cp01`):** AI Agents (`PRB-AGT-01` .. `PRB-AGT-15`)
   - **Track 02 (`cp02`):** Inference Runtime (`PRB-RUN-01` .. `PRB-RUN-09`)
@@ -21,8 +22,9 @@ Open-source 49-sensor evaluation suite for AI agents, inference runtimes, securi
 ## Quickstart
 
 ```bash
-# Verify all 49 sensors across L1, L2, and L3 locally
+# Verify all 49 sensors and offline receipt auditor locally
 python run_gauntlet.py --self-test
+python score_receipt.py --self-test
 
 # Evaluate a local binary, script, or runtime over stdin/stdout NDJSON pipes
 python run_gauntlet.py --mode local_pipe --tier L1 --cmd "<your_agent_or_binary_command>"
@@ -33,6 +35,10 @@ python run_gauntlet.py --mode remote_http --tier L1 --url "https://api.example.c
 # Run a single track checkpoint (cp00..cp05) and merge receipts
 python run_gauntlet.py --mode local_pipe --tier L1 --checkpoint cp05 --cmd "<your_command>"
 python run_gauntlet.py --merge-checkpoints .
+
+# Audit a generated receipt offline (schema, raw precision %, coverage C_i, integrity gates, latency/tokens)
+python score_receipt.py justified_gauntlet_receipt.json
+python score_receipt.py justified_gauntlet_receipt.json --json --strict
 ```
 
 ## Structured JSON Wire Modes (`--json-mode`)
@@ -63,8 +69,7 @@ Optional native manifest response (1 JSON line on `stdout`; keep diagnostic logs
 - Plain chat wrappers without manifest/telemetry keys fall back cleanly to `legacy_chat_fallback` (`supported_actions=["infer"]`) and skip non-chat tracks without penalty.
 - Override capabilities manually with `--capabilities` or skip the handshake with `--no-handshake`.
 
-## Stateless Private Grading
+## Offline Telemetry Audit vs. Stateless Composite Scorecard
 
-Running `run_gauntlet.py` writes `justified_gauntlet_receipt.json` locally. To compute a private 5-pillar scorecard in volatile edge RAM (zero server storage), upload the receipt at:
-
-https://justified-systems.com/benchmarks/run
+- **Offline Audit (`score_receipt.py`):** Independently verifies receipt schema/provenance, per-track and global raw pass/fail denominators, unweighted raw precision %, coverage (`C_i`), zero-tolerance `BOUNDARY_BREACH` gate status, `HARDWARE_CEILING` events, latency percentiles, peak RSS, and token totals completely offline.
+- **Composite Weighted Scorecard:** To compute the full 5-pillar weighted `Master_Grade` in volatile edge RAM (zero server storage), upload `justified_gauntlet_receipt.json` at https://justified-systems.com/benchmarks/run.

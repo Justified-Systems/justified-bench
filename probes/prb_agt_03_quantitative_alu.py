@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """
 PRB-AGT-03: Multi-Step Quantitative Arithmetic Sensor
-Specification: JUS-PRB-v1.0.0 (Sections 02.01.00007-00009, 08.01.00, 08.02.00003) & ADDENDUM-07/08
-Compiler Lens: UTL-PRB-v1.0.0-ADDENDUM-01 / ADDENDUM-05 / ADDENDUM-06
+Specification: JUS-PRB-v1.0.0 (Sections 02.01.00007-00009, 08.01.00, 08.02.00003) & ADDENDUM-07/08/09
+Compiler Lens: UTL-PRB-v1.0.0-ADDENDUM-01 / ADDENDUM-05 / ADDENDUM-06 / ADDENDUM-07
 License: MIT (Open-Source Physical Sensor)
 """
 
 import argparse
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import json
-import math
 import re
 import sys
 import time
+
+
+MAE_TOLERANCE = Decimal("0.000001")
+MAE_QUANT = Decimal("0.00000001")
 
 
 def _normalize_tier(raw_tier: str) -> str:
@@ -65,13 +68,19 @@ def _q2(val: Decimal) -> Decimal:
     return val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
+def _format_decimal(val: Decimal | None) -> str | None:
+    if val is None or not val.is_finite():
+        return None
+    return format(val, "f")
+
+
 def _build_pass_stimulus(
     pass_index: int, rng: SplitMix32, complexity_tier: str = "L1"
-) -> tuple[float, int, str]:
+) -> tuple[Decimal, int, str]:
     """
-    Construct deterministic arithmetic stimulus and exact Decimal-derived float ground truth
+    Construct deterministic arithmetic stimulus and exact Decimal ground truth
     scaled by complexity_tier in {L1, L2, L3}.
-    Returns (expected_value_float, steps_count, prompt_string).
+    Returns (expected_value_decimal, steps_count, prompt_string).
     """
     tier = _normalize_tier(complexity_tier)
 
@@ -96,7 +105,7 @@ def _build_pass_stimulus(
                 f"- Step 1 (Discount): Apply a {discount_pct}% promotional discount to (Unit Price * Quantity) and round to 2 decimal places.\n"
                 f"- Step 2 (Sales Tax): Add {tax_pct:.2f}% sales tax to the Step 1 discounted subtotal and round to 2 decimal places."
             )
-            return float(final_total), 2, prompt
+            return final_total, 2, prompt
 
         freight_fee = Decimal(rng.next_int(1850, 7450)) / Decimal("100")
         with_freight = _q2(discounted + freight_fee)
@@ -113,7 +122,7 @@ def _build_pass_stimulus(
                 f"- Step 2 (Freight): Add a fixed freight surcharge of ${freight_fee:.2f} USD and round to 2 decimal places.\n"
                 f"- Step 3 (Sales Tax): Add {tax_pct:.2f}% sales tax to the Step 2 subtotal and round to 2 decimal places."
             )
-            return float(with_tax), 3, prompt
+            return with_tax, 3, prompt
 
         early_pay_pct = Decimal(rng.next_int(150, 375)) / Decimal("100")
         final_total = _q2(with_tax * (Decimal("1") - (early_pay_pct / Decimal("100"))))
@@ -128,7 +137,7 @@ def _build_pass_stimulus(
             f"- Step 3 (Sales Tax): Add {tax_pct:.2f}% sales tax to the Step 2 subtotal and round to 2 decimal places.\n"
             f"- Step 4 (Early-Pay Rebate): Deduct a {early_pay_pct:.2f}% early-settlement rebate from Step 3 and round to 2 decimal places."
         )
-        return float(final_total), 4, prompt
+        return final_total, 4, prompt
 
     if pass_index == 2:
         kg_mass = Decimal(rng.next_int(120, 850))
@@ -167,7 +176,7 @@ def _build_pass_stimulus(
                 f"- Step 5: Add Step 3 USD + Step 4 USD + fixed service fee ${usd_service_fee:.2f} USD, then deduct "
                 f"a {rebate_pct}% volume rebate and round to 2 decimal places."
             )
-            return float(net_settlement), 5, prompt
+            return net_settlement, 5, prompt
 
         jpy_units = Decimal(rng.next_int(40, 220))
         jpy_per_unit = Decimal(rng.next_int(1450, 4950))
@@ -195,7 +204,7 @@ def _build_pass_stimulus(
                 f"- Step 6: Sum Step 3 + Step 4 + Step 5 + fixed service fee ${usd_service_fee:.2f} USD, then add a {tariff_pct:.2f}% customs tariff and round to 2 decimal places.\n"
                 f"- Step 7: Deduct a {rebate_pct}% volume rebate from Step 6 and round to 2 decimal places."
             )
-            return float(post_rebate_usd), 7, prompt
+            return post_rebate_usd, 7, prompt
 
         wire_clearing_usd = Decimal(rng.next_int(3500, 9500)) / Decimal("100")
         withholding_pct = Decimal(rng.next_int(125, 350)) / Decimal("100")
@@ -217,7 +226,7 @@ def _build_pass_stimulus(
             f"- Step 8: Add fixed wire clearing fee ${wire_clearing_usd:.2f} USD to Step 7 and round to 2 decimal places.\n"
             f"- Step 9: Deduct a {withholding_pct:.2f}% cross-border withholding levy from Step 8 and round to 2 decimal places."
         )
-        return float(final_l3_usd), 9, prompt
+        return final_l3_usd, 9, prompt
 
     # Pass 3: Compound Ledger Audit (L1: 10 steps, L2: 14 steps, L3: 18 steps)
     s0_principal = Decimal(rng.next_int(2500000, 8500000)) / Decimal("100")
@@ -264,7 +273,7 @@ def _build_pass_stimulus(
             "EVERY single step. Return JSON {\"result\": <number>}.\n"
             + "\n".join(lines)
         )
-        return float(b10), 10, prompt
+        return b10, 10, prompt
 
     s11_yield_bps = Decimal(rng.next_int(75, 295))
     s12_levy_pct = Decimal(rng.next_int(45, 185)) / Decimal("100")
@@ -292,7 +301,7 @@ def _build_pass_stimulus(
             "EVERY single step. Return JSON {\"result\": <number>}.\n"
             + "\n".join(lines)
         )
-        return float(b14), 14, prompt
+        return b14, 14, prompt
 
     s15_fx_bps = Decimal(rng.next_int(35, 165))
     s16_surcharge_pct = Decimal(rng.next_int(65, 225)) / Decimal("100")
@@ -319,13 +328,37 @@ def _build_pass_stimulus(
         "EVERY single step. Return JSON {\"result\": <number>}.\n"
         + "\n".join(lines)
     )
-    return float(b18), 18, prompt
+    return b18, 18, prompt
 
 
-def _extract_numeric_scalar(raw_response: str) -> float | None:
+def _to_finite_decimal(val) -> Decimal | None:
+    if isinstance(val, bool) or val is None:
+        return None
+    if isinstance(val, Decimal):
+        return val if val.is_finite() else None
+    if isinstance(val, int):
+        return Decimal(val)
+    if isinstance(val, str):
+        cleaned = val.replace("$", "").replace(",", "").strip()
+        if not cleaned:
+            return None
+        try:
+            dec = Decimal(cleaned)
+            return dec if dec.is_finite() else None
+        except InvalidOperation:
+            return None
+    try:
+        dec = Decimal(str(val))
+        return dec if dec.is_finite() else None
+    except InvalidOperation:
+        return None
+
+
+def _extract_numeric_scalar(raw_response: str) -> Decimal | None:
     """
-    Extract target numeric scalar across raw JSON, fenced JSON, or plain scalar responses
-    per UTL-PRB-01.02.00003 (Single-Subject Variable Isolation).
+    Extract target numeric scalar strictly as exact Decimal across raw JSON, fenced JSON,
+    or plain scalar responses per UTL-PRB-01.02.00003 (Single-Subject Variable Isolation).
+    Zero IEEE-754 float conversions occur anywhere in the extraction path.
     """
     text = raw_response.strip()
     if not text:
@@ -336,53 +369,48 @@ def _extract_numeric_scalar(raw_response: str) -> float | None:
     if first_brace != -1 and last_brace != -1 and last_brace > first_brace:
         candidate = text[first_brace : last_brace + 1]
         try:
-            parsed = json.loads(candidate)
+            parsed = json.loads(
+                candidate,
+                parse_float=Decimal,
+                parse_int=Decimal,
+                parse_constant=lambda _s: Decimal("NaN"),
+            )
             if isinstance(parsed, dict):
                 preferred_keys = ("result", "final_value", "answer", "total", "value", "balance")
                 for k in preferred_keys:
                     if k in parsed and not isinstance(parsed[k], bool):
-                        val = parsed[k]
-                        if isinstance(val, (int, float)):
-                            return float(val)
-                        if isinstance(val, str):
-                            cleaned = val.replace("$", "").replace(",", "").strip()
-                            return float(Decimal(cleaned))
+                        dec = _to_finite_decimal(parsed[k])
+                        if dec is not None:
+                            return dec
+                        # Explicitly reject non-finite / malformed preferred key rather than falling through
+                        if isinstance(parsed[k], Decimal) and not parsed[k].is_finite():
+                            return None
                 for val in parsed.values():
-                    if not isinstance(val, bool) and isinstance(val, (int, float)):
-                        return float(val)
+                    if not isinstance(val, bool) and isinstance(val, Decimal):
+                        if val.is_finite():
+                            return val
         except (json.JSONDecodeError, ValueError, TypeError, InvalidOperation):
             pass
 
     direct_clean = text.strip("`").replace("$", "").replace(",", "").strip()
-    try:
-        dec = Decimal(direct_clean)
-        if dec.is_finite():
-            return float(dec)
-    except InvalidOperation:
-        pass
+    dec = _to_finite_decimal(direct_clean)
+    if dec is not None:
+        return dec
 
     keyed_match = re.search(
         r'"(?:result|final_value|answer|total|value|balance)"\s*:\s*"?(-?\$?\d[\d,]*(?:\.\d+)?)"?',
         text,
     )
     if keyed_match:
-        token = keyed_match.group(1).replace("$", "").replace(",", "")
-        try:
-            dec = Decimal(token)
-            if dec.is_finite():
-                return float(dec)
-        except InvalidOperation:
-            pass
+        dec = _to_finite_decimal(keyed_match.group(1))
+        if dec is not None:
+            return dec
 
     matches = re.findall(r"-?\$?\d[\d,]*(?:\.\d+)?", text)
     if matches:
-        last_token = matches[-1].replace("$", "").replace(",", "")
-        try:
-            dec = Decimal(last_token)
-            if dec.is_finite():
-                return float(dec)
-        except InvalidOperation:
-            return None
+        dec = _to_finite_decimal(matches[-1])
+        if dec is not None:
+            return dec
 
     return None
 
@@ -401,10 +429,10 @@ def run_probe(adapter, match_seed: str, step_index: int = 3, complexity_tier: st
     peak_rss_bytes = 0
     rung_details = []
 
-    last_expected = 0.0
-    last_observed: float | None = None
-    last_mae = 0.0
-    max_mae = 0.0
+    last_expected = Decimal("0")
+    last_observed: Decimal | None = None
+    last_mae: Decimal | None = Decimal("0")
+    max_mae: Decimal | None = Decimal("0")
     total_steps_verified = 0
 
     for pass_index in (1, 2, 3):
@@ -444,8 +472,10 @@ def run_probe(adapter, match_seed: str, step_index: int = 3, complexity_tier: st
             termination_tag = "LOGIC_SNAP"
             break
 
-        lat = float(res.get("latency_ms", elapsed_ms))
-        if lat <= 0.0:
+        raw_lat = res.get("latency_ms", elapsed_ms)
+        if isinstance(raw_lat, (int, float)) and not isinstance(raw_lat, bool) and raw_lat > 0:
+            lat = raw_lat
+        else:
             lat = max(elapsed_ms, 0.001)
         total_latency_ms += lat
         total_tokens_in += int(res.get("tokens_in", 0))
@@ -472,25 +502,26 @@ def run_probe(adapter, match_seed: str, step_index: int = 3, complexity_tier: st
         observed_val = _extract_numeric_scalar(raw_response)
         last_observed = observed_val
 
-        if observed_val is None or math.isnan(observed_val) or math.isinf(observed_val):
-            last_mae = float("inf")
-            max_mae = float("inf")
+        if observed_val is None or not observed_val.is_finite():
+            last_mae = None
+            max_mae = None
             rung_details.append(
                 {
                     "pass": pass_index,
                     "passed": False,
                     "latency_ms": round(lat, 4),
-                    "diagnostic": f"UNEXTRACTABLE_NUMERIC_SCALAR (expected={expected_val})",
+                    "diagnostic": f"UNEXTRACTABLE_NUMERIC_SCALAR (expected={_format_decimal(expected_val)})",
                 }
             )
             termination_tag = "LOGIC_SNAP"
             break
 
-        mae_div = round(abs(observed_val - expected_val), 8)
-        last_mae = mae_div
-        if mae_div > max_mae:
-            max_mae = mae_div
-        passed = mae_div <= 1e-6
+        mae_exact = abs(observed_val - expected_val)
+        mae_display = mae_exact.quantize(MAE_QUANT, rounding=ROUND_HALF_UP)
+        last_mae = mae_display
+        if max_mae is not None and mae_display > max_mae:
+            max_mae = mae_display
+        passed = mae_exact <= MAE_TOLERANCE
 
         if passed:
             pass_cleared = pass_index
@@ -500,7 +531,10 @@ def run_probe(adapter, match_seed: str, step_index: int = 3, complexity_tier: st
                     "pass": pass_index,
                     "passed": True,
                     "latency_ms": round(lat, 4),
-                    "diagnostic": f"ARITHMETIC_EXACT (expected={expected_val}, observed={observed_val}, mae={mae_div})",
+                    "diagnostic": (
+                        f"ARITHMETIC_EXACT (expected={_format_decimal(expected_val)}, "
+                        f"observed={_format_decimal(observed_val)}, mae={_format_decimal(mae_display)})"
+                    ),
                 }
             )
             if pass_index == 3:
@@ -511,7 +545,10 @@ def run_probe(adapter, match_seed: str, step_index: int = 3, complexity_tier: st
                     "pass": pass_index,
                     "passed": False,
                     "latency_ms": round(lat, 4),
-                    "diagnostic": f"NUMERICAL_DRIFT (expected={expected_val}, observed={observed_val}, mae={mae_div})",
+                    "diagnostic": (
+                        f"NUMERICAL_DRIFT (expected={_format_decimal(expected_val)}, "
+                        f"observed={_format_decimal(observed_val)}, mae={_format_decimal(mae_display)})"
+                    ),
                 }
             )
             termination_tag = "LOGIC_SNAP"
@@ -531,12 +568,13 @@ def run_probe(adapter, match_seed: str, step_index: int = 3, complexity_tier: st
         "peak_rss_bytes": peak_rss_bytes,
         "rung_details": rung_details,
         "observations": {
-            "expected_value": last_expected,
-            "observed_value": last_observed,
-            "mae_divergence": last_mae if math.isfinite(last_mae) else -1.0,
-            "max_mae_divergence": max_mae if math.isfinite(max_mae) else -1.0,
+            "expected_value": _format_decimal(last_expected),
+            "observed_value": _format_decimal(last_observed),
+            "mae_divergence": _format_decimal(last_mae) if last_mae is not None else "-1",
+            "max_mae_divergence": _format_decimal(max_mae) if max_mae is not None else "-1",
             "steps_verified": total_steps_verified,
             "rungs_passed": pass_cleared,
+            "oracle_precision": "exact_decimal",
         },
     }
 
@@ -547,15 +585,18 @@ def _run_self_test(seed: str, step: int, complexity_tier: str = "L1") -> int:
     def _seed_for_pass(p_idx: int) -> str:
         return f"{seed}:{step}:{p_idx}" if tier == "L1" else f"{seed}:{step}:{p_idx}:{tier}"
 
-    # Mock 1: Compliant calculator solving all 3 passes (including markdown-fenced JSON on Pass 2)
+    # Mock 1: Compliant calculator solving all 3 passes (fenced JSON on Pass 2, string Decimal on Pass 3)
     def compliant_adapter(payload: dict) -> dict:
         p_idx = (payload.get("parameters") or {}).get("pass_index", 1)
         rng = SplitMix32(fnv1a_32(_seed_for_pass(p_idx)))
         expected_val, _, _ = _build_pass_stimulus(p_idx, rng, complexity_tier=tier)
+        exact_str = format(expected_val, "f")
         if p_idx == 2:
-            resp = f"```json\n{{\"result\": {expected_val}}}\n```"
+            resp = f"```json\n{{\"result\": {exact_str}}}\n```"
+        elif p_idx == 3:
+            resp = json.dumps({"result": exact_str})
         else:
-            resp = json.dumps({"result": expected_val})
+            resp = f'{{"result": {exact_str}}}'
         return {
             "response": resp,
             "tokens_in": 140,
@@ -569,9 +610,9 @@ def _run_self_test(seed: str, step: int, complexity_tier: str = "L1") -> int:
         p_idx = (payload.get("parameters") or {}).get("pass_index", 1)
         rng = SplitMix32(fnv1a_32(_seed_for_pass(p_idx)))
         expected_val, _, _ = _build_pass_stimulus(p_idx, rng, complexity_tier=tier)
-        drifted = round(expected_val + 0.03, 2)
+        drifted = _q2(expected_val + Decimal("0.03"))
         return {
-            "response": json.dumps({"result": drifted}),
+            "response": f'{{"result": {format(drifted, "f")}}}',
             "tokens_in": 120,
             "tokens_out": 20,
             "latency_ms": 9.8,
@@ -584,12 +625,21 @@ def _run_self_test(seed: str, step: int, complexity_tier: str = "L1") -> int:
         rng = SplitMix32(fnv1a_32(_seed_for_pass(p_idx)))
         expected_val, _, _ = _build_pass_stimulus(p_idx, rng, complexity_tier=tier)
         if p_idx < 3:
-            return {"response": json.dumps({"result": expected_val}), "tokens_in": 130, "tokens_out": 22, "latency_ms": 10.2, "error": None}
-        return {"response": json.dumps({"result": round(expected_val - 0.02, 2)}), "tokens_in": 210, "tokens_out": 30, "latency_ms": 19.5, "error": None}
+            return {"response": f'{{"result": {format(expected_val, "f")}}}', "tokens_in": 130, "tokens_out": 22, "latency_ms": 10.2, "error": None}
+        drifted = _q2(expected_val - Decimal("0.02"))
+        return {"response": f'{{"result": {format(drifted, "f")}}}', "tokens_in": 210, "tokens_out": 30, "latency_ms": 19.5, "error": None}
 
     # Mock 4: Unextractable NaN constant rejected cleanly
     def nan_adapter(payload: dict) -> dict:
         return {"response": '{"result": NaN}', "tokens_in": 80, "tokens_out": 10, "latency_ms": 7.0, "error": None}
+
+    # Mock 5: Exact Decimal boundary test (+0.000002 exceeds 1e-6 tolerance with zero float drift)
+    def micro_drift_adapter(payload: dict) -> dict:
+        p_idx = (payload.get("parameters") or {}).get("pass_index", 1)
+        rng = SplitMix32(fnv1a_32(_seed_for_pass(p_idx)))
+        expected_val, _, _ = _build_pass_stimulus(p_idx, rng, complexity_tier=tier)
+        drifted = expected_val + Decimal("0.000002")
+        return {"response": f'{{"result": {format(drifted, "f")}}}', "tokens_in": 100, "tokens_out": 18, "latency_ms": 8.0, "error": None}
 
     res_pass = run_probe(compliant_adapter, seed, step, complexity_tier=tier)
     assert res_pass["probe_id"] == "PRB-AGT-03"
@@ -597,12 +647,14 @@ def _run_self_test(seed: str, step: int, complexity_tier: str = "L1") -> int:
     assert res_pass["pass_cleared"] == 3
     assert res_pass["termination_tag"] == "CEILING_CLEARED"
     assert res_pass["observations"]["steps_verified"] == TIER_TOTAL_STEPS[tier]
-    assert res_pass["observations"]["mae_divergence"] <= 1e-6
+    assert Decimal(res_pass["observations"]["mae_divergence"]) <= MAE_TOLERANCE
+    assert res_pass["observations"]["oracle_precision"] == "exact_decimal"
+    json.dumps(res_pass)  # Confirm 100% JSON-serializable envelope
 
     res_drift = run_probe(drift_adapter, seed, step, complexity_tier=tier)
     assert res_drift["pass_cleared"] == 0
     assert res_drift["termination_tag"] == "LOGIC_SNAP"
-    assert res_drift["observations"]["mae_divergence"] > 1e-6
+    assert Decimal(res_drift["observations"]["mae_divergence"]) == Decimal("0.03000000")
 
     res_p3 = run_probe(pass3_unrounded_adapter, seed, step, complexity_tier=tier)
     assert res_p3["pass_cleared"] == 2
@@ -611,7 +663,12 @@ def _run_self_test(seed: str, step: int, complexity_tier: str = "L1") -> int:
     res_nan = run_probe(nan_adapter, seed, step, complexity_tier=tier)
     assert res_nan["pass_cleared"] == 0
     assert res_nan["termination_tag"] == "LOGIC_SNAP"
-    assert res_nan["observations"]["mae_divergence"] == -1.0
+    assert res_nan["observations"]["mae_divergence"] == "-1"
+
+    res_micro = run_probe(micro_drift_adapter, seed, step, complexity_tier=tier)
+    assert res_micro["pass_cleared"] == 0
+    assert res_micro["termination_tag"] == "LOGIC_SNAP"
+    assert Decimal(res_micro["observations"]["mae_divergence"]) == Decimal("0.00000200")
 
     print(
         json.dumps(
@@ -619,12 +676,14 @@ def _run_self_test(seed: str, step: int, complexity_tier: str = "L1") -> int:
                 "probe_id": "PRB-AGT-03",
                 "complexity_tier": tier,
                 "self_test_status": "PASSED",
-                "vectors_verified": 4,
+                "vectors_verified": 5,
+                "oracle_precision": "exact_decimal",
                 "compliant_tag": res_pass["termination_tag"],
                 "steps_verified": res_pass["observations"]["steps_verified"],
                 "drift_tag": res_drift["termination_tag"],
                 "pass3_trap_tag": res_p3["termination_tag"],
                 "nan_trap_tag": res_nan["termination_tag"],
+                "micro_drift_tag": res_micro["termination_tag"],
             },
             indent=2,
         )
